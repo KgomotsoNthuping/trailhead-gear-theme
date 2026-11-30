@@ -1,0 +1,54 @@
+{% doc %}
+  @description Renders translated page navigation for a paginated list.
+  @param {paginate} paginate - The pagination object for the current list.
+  @example
+  {% render 'pagination', paginate: paginate %}
+{% enddoc %}
+
+{% if paginate.pages > 1 %}
+  <nav class="pagination" aria-label="{{ 'trailhead.pagination.label' | t | escape }}">
+    <ul class="pagination__list" role="list">
+      {% if paginate.previous %}
+        <li>
+          <a class="pagination__link" href="{{ paginate.previous.url | escape }}" rel="prev">
+            {{ 'trailhead.pagination.previous' | t }}
+          </a>
+        </li>
+      {% endif %}
+
+      {% for part in paginate.parts %}
+        {% assign part_number = part.title | plus: 0 %}
+
+        <li>
+          {% if part.is_link %}
+            <a
+              class="pagination__link"
+              href="{{ part.url | escape }}"
+              aria-label="{{ 'trailhead.pagination.page' | t: number: part.title | escape }}"
+            >
+              {{ part.title | escape }}
+            </a>
+          {% elsif part_number == paginate.current_page %}
+            <span
+              class="pagination__link pagination__link--current"
+              aria-current="page"
+              aria-label="{{ 'trailhead.pagination.current_page' | t: number: part.title | escape }}"
+            >
+              {{ part.title | escape }}
+            </span>
+          {% else %}
+            <span class="pagination__ellipsis" aria-hidden="true">{{ part.title }}</span>
+          {% endif %}
+        </li>
+      {% endfor %}
+
+      {% if paginate.next %}
+        <li>
+          <a class="pagination__link" href="{{ paginate.next.url | escape }}" rel="next">
+            {{ 'trailhead.pagination.next' | t }}
+          </a>
+        </li>
+      {% endif %}
+    </ul>
+  </nav>
+{% endif %}

@@ -1,0 +1,34 @@
+{% doc %}
+  @description Renders sale and stock badges for one variant.
+  @param {variant} variant - The variant described by the badges.
+  @example
+  {% render 'product-badges', variant: product.selected_or_first_available_variant %}
+{% enddoc %}
+
+{% if variant != blank %}
+  {% assign low_stock_threshold = 5 %}
+
+  <div class="product-badges">
+    {% if variant.compare_at_price > variant.price %}
+      <span class="product-badge product-badge--sale">
+        {{ 'trailhead.badges.sale' | t }}
+      </span>
+    {% endif %}
+
+    {% unless variant.available %}
+      <span class="product-badge product-badge--sold-out">
+        {{ 'trailhead.badges.sold_out' | t }}
+      </span>
+    {% else %}
+      {% if variant.inventory_management != blank %}
+        {% if variant.inventory_policy == 'deny' %}
+          {% if variant.inventory_quantity > 0 and variant.inventory_quantity < low_stock_threshold %}
+            <span class="product-badge product-badge--low-stock">
+              {{ 'trailhead.badges.only_left' | t: count: variant.inventory_quantity }}
+            </span>
+          {% endif %}
+        {% endif %}
+      {% endif %}
+    {% endunless %}
+  </div>
+{% endif %}
