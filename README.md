@@ -28,10 +28,8 @@ shopify.cmd config autoupgrade off
 
 ### Clone
 
-Replace `YOUR-USERNAME` with the GitHub account that owns your repository.
-
 ```powershell
-git clone https://github.com/YOUR-USERNAME/trailhead-gear-theme.git
+git clone https://github.com/KgomotsoNthuping/trailhead-gear-theme.git
 cd trailhead-gear-theme
 ```
 
@@ -94,6 +92,9 @@ git diff --check
 Keep Theme Check's recommended checks enabled. Share the storefront password privately with the reviewer.
 
 ## Theme decisions
+
+<details>
+<summary>View theme decisions</summary>
 
 ### 1. Variant selection
 
@@ -220,11 +221,9 @@ Each new snippet requires a LiquidDoc description, typed parameters, optional pa
 
 On product pages, a variant-selection form updates the `variant` URL parameter so the selected price, badges and purchase variant remain consistent. Recommendations use `product.collections.first`, skip the current product and count up to four rendered cards. Hide the heading when there are no other products.
 
-### 7. Git workflow
-
 Halfway through, change `background_color` and `max_page_width` in the connected theme editor. Preserve Shopify's resulting commit by fetching and merging `origin/main` before pushing and before opening the pull request. Resolve conflicts without reverting the merchant's values.
 
-### 8. Checks beyond Theme Check
+### 7. Checks beyond Theme Check
 
 | Theme Check cannot prove | Manual check |
 | --- | --- |
@@ -233,7 +232,7 @@ Halfway through, change `background_color` and `max_page_width` in the connected
 | Responsive image requests and loading | Inspect dimensions, srcset, sizes, loading and network requests at three viewport widths; check photos and placeholders |
 | Layout and recommendations | Test a long trail map title, greyscale, keyboard navigation and zero to four recommendations without the current product |
 | Preserved merchant changes | Inspect the Git graph, saved settings and connected theme after merging |
-| Missing or invalid render arguments | Compare calls with their LiquidDoc headers and inspect the collection preview; do not rely on the editor or terminal alone |
+| Correct runtime output from render calls | Compare calls with their LiquidDoc headers and inspect the collection preview; this captured CLI also flags the missing product argument |
 
 Introduce each required failure separately, record the actual output and undo it before the next:
 
@@ -242,11 +241,14 @@ Introduce each required failure separately, record the actual output and undo it
 | Misspelt card translation key | `TranslationKeyExists` |
 | Card called with `include` from a temporary snippet | `DeprecatedTag` |
 | Assigned but unused variable | `UnusedAssign` |
-| Card rendered without its product on a collection page | Terminal may remain silent; the preview exposes the missing or broken card |
-
-Use the collection page for the last test so the global product object on a product page cannot mask the missing argument. These checks are planned until their actual results are captured.
+| Card rendered without its product on a collection page | The captured CLI 5.0.1 run reports `MissingRenderSnippetArguments`; the local browser fixture also shows zero cards instead of twelve |
 
 </details>
+
+## Legacy
+
+<details>
+<summary>View the legacy badge analysis</summary>
 
 ### Old badge snippet
 
