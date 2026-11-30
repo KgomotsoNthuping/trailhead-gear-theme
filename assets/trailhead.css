@@ -228,3 +228,139 @@ a.pagination__link:hover {
   min-width: 1.5rem;
   min-height: 2.75rem;
 }
+
+.product-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 2rem;
+  padding-block: 2rem;
+}
+
+@media (min-width: 900px) {
+  .product-detail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.product-detail__media {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 1rem;
+  background-color: color-mix(in srgb, var(--color-foreground) 5%, var(--color-background));
+}
+
+.product-detail__image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.product-detail__content,
+.product-detail__purchase-info {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.product-detail__content h1 {
+  overflow-wrap: anywhere;
+}
+
+.product-detail__description {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.product-detail__variant-form,
+.product-detail__cart-form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.product-detail select,
+.product-detail input[type="number"] {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--color-foreground) 30%, transparent);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+.product-detail input[type="number"] {
+  max-width: 8rem;
+}
+
+.trailhead-button {
+  min-height: 2.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-foreground);
+  border-radius: var(--style-border-radius-inputs, 4px);
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+  font: inherit;
+  cursor: pointer;
+}
+
+.trailhead-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.trailhead-button:focus-visible,
+.product-detail select:focus-visible,
+.product-detail input:focus-visible,
+.stock-audit__scroll:focus-visible {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 3px;
+}
+
+.product-detail__unavailable {
+  font-size: 0.9rem;
+}
+
+.related-products {
+  padding-block: 1rem 2rem;
+}
+
+.stock-audit__scroll {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  margin-block: 1rem;
+}
+
+.stock-audit__table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.stock-audit__table th,
+.stock-audit__table td {
+  padding: 0.85rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-foreground) 15%, transparent);
+  text-align: left;
+  vertical-align: top;
+}
+
+.stock-audit__table thead {
+  background-color: color-mix(in srgb, var(--color-foreground) 5%, var(--color-background));
+}
+
+.stock-audit__table th[scope="row"] {
+  min-width: 180px;
+  font-weight: 500;
+}
+
+.stock-audit__table a {
+  color: inherit;
+  text-underline-offset: 0.15em;
+}
+
+.stock-audit__table .stock-audit__empty {
+  text-align: center;
+}

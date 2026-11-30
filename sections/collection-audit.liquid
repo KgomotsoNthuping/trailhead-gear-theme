@@ -1,0 +1,100 @@
+{% paginate collection.products by 50 %}
+  <header class="collection-header">
+    <h1>{{ 'trailhead.audit.title' | t }}</h1>
+    <p>{{ collection.title | escape }}</p>
+
+    {% if paginate.items > 0 %}
+      {% liquid
+        assign first_item = paginate.current_offset | plus: 1
+        assign last_item = paginate.current_offset | plus: paginate.page_size | at_most: paginate.items
+      %}
+
+      <p class="collection-header__count">
+        {{ 'trailhead.collection.showing' | t: first: first_item, last: last_item, total: paginate.items }}
+      </p>
+    {% endif %}
+  </header>
+
+  <div class="stock-audit__scroll" role="region" tabindex="0" aria-label="{{ 'trailhead.audit.title' | t | escape }}">
+    <table class="stock-audit__table">
+      <thead>
+        <tr>
+          <th scope="col">{{ 'trailhead.audit.product' | t }}</th>
+          <th scope="col">{{ 'trailhead.audit.variant' | t }}</th>
+          <th scope="col">{{ 'trailhead.audit.tracked' | t }}</th>
+          <th scope="col">{{ 'trailhead.audit.quantity' | t }}</th>
+          <th scope="col">{{ 'trailhead.audit.policy' | t }}</th>
+          <th scope="col">{{ 'trailhead.audit.available' | t }}</th>
+          <th scope="col">{{ 'trailhead.audit.badges' | t }}</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for product in collection.products %}
+          {% assign audit_variant = product.selected_or_first_available_variant %}
+
+          {% capture badges_markup %}
+            {% render 'product-badges', variant: audit_variant %}
+          {% endcapture %}
+          {% assign badges_text = badges_markup | strip_html | strip %}
+
+          <tr>
+            <th scope="row">
+              <a href="{{ audit_variant.url | escape }}">{{ product.title | escape }}</a>
+            </th>
+            <td>
+              {% if product.has_only_default_variant %}
+                {{ 'trailhead.products.default_variant' | t }}
+              {% else %}
+                {{ audit_variant.title | escape }}
+              {% endif %}
+            </td>
+            <td>
+              {% if audit_variant.inventory_management != blank %}
+                {{ 'trailhead.audit.yes' | t }}
+              {% else %}
+                {{ 'trailhead.audit.no' | t }}
+              {% endif %}
+            </td>
+            <td>{{ audit_variant.inventory_quantity }}</td>
+            <td>
+              {% case audit_variant.inventory_policy %}
+                {% when 'continue' %}
+                  {{ 'trailhead.audit.continue' | t }}
+                {% when 'deny' %}
+                  {{ 'trailhead.audit.deny' | t }}
+              {% endcase %}
+            </td>
+            <td>
+              {% if audit_variant.available %}
+                {{ 'trailhead.audit.yes' | t }}
+              {% else %}
+                {{ 'trailhead.audit.no' | t }}
+              {% endif %}
+            </td>
+            <td>
+              {% if badges_text != blank %}
+                {{ badges_markup }}
+              {% else %}
+                {{ 'trailhead.audit.none' | t }}
+              {% endif %}
+            </td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="7" class="stock-audit__empty">{{ 'trailhead.audit.empty' | t }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% render 'pagination', paginate: paginate %}
+{% endpaginate %}
+
+{% schema %}
+{
+  "name": "Stock audit",
+  "settings": []
+}
+{% endschema %}

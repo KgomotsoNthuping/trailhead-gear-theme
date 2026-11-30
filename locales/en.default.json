@@ -75,6 +75,32 @@
       "next": "Next",
       "page": "Page {{ number }}",
       "current_page": "Page {{ number }}, current page"
+    },
+    "products": {
+      "variant": "Variant",
+      "default_variant": "Default variant",
+      "apply_variant": "Update selection",
+      "quantity": "Quantity",
+      "add_to_cart": "Add to cart",
+      "unavailable": "This variant is unavailable.",
+      "related": "Also in this collection"
+    },
+    "audit": {
+      "title": "Stock audit",
+      "product": "Product",
+      "variant": "Variant",
+      "tracked": "Stock tracked",
+      "quantity": "Inventory quantity",
+      "policy": "Out-of-stock policy",
+      "available": "Available",
+      "badges": "Badges",
+      "yes": "Yes",
+      "no": "No",
+      "deny": "Stop selling",
+      "continue": "Continue selling",
+      "not_tracked": "Not tracked",
+      "none": "None",
+      "empty": "No products to audit."
     }
   },
   "search": {

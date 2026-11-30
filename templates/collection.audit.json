@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "collection-audit",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}
