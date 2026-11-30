@@ -1,0 +1,93 @@
+{% doc %}
+  @description Renders a product card describing one selected or available variant.
+  @param {product} product - The product displayed by the card.
+  @param {string} [loading] - The image loading mode, either eager or lazy.
+  @example
+  {% render 'product-card', product: product, loading: 'lazy' %}
+{% enddoc %}
+
+{% if product != blank %}
+  {% liquid
+    assign card_variant = product.selected_or_first_available_variant
+    assign card_image = card_variant.featured_image | default: product.featured_image
+    assign image_alt = card_image.alt | default: product.title
+    assign image_loading = loading | default: 'lazy'
+    assign side_margins = settings.min_page_margin | default: 20 | times: 2
+    assign tablet_spacing = side_margins | plus: 20
+    assign desktop_spacing = side_margins | plus: 40
+    assign page_width = settings.max_page_width | default: '90rem'
+  %}
+
+  {% capture image_sizes %}
+    (max-width: 599px) calc(100vw - {{ side_margins }}px),
+    (max-width: 989px) calc((100vw - {{ tablet_spacing }}px) / 2),
+    calc((min(100vw, {{ page_width }}) - {{ desktop_spacing }}px) / 3)
+  {% endcapture %}
+
+  {% capture category_label %}
+    {% case product.type %}
+      {% when 'Jacket' %}
+        {{ 'trailhead.types.jacket' | t }}
+      {% when 'Tent' %}
+        {{ 'trailhead.types.tent' | t }}
+      {% when 'Boots' %}
+        {{ 'trailhead.types.boots' | t }}
+      {% when 'Pack' %}
+        {{ 'trailhead.types.pack' | t }}
+      {% when 'Accessory' %}
+        {{ 'trailhead.types.accessory' | t }}
+    {% endcase %}
+  {% endcapture %}
+
+  {% assign category_label = category_label | strip %}
+  {% assign image_sizes = image_sizes | strip_newlines | strip %}
+
+  <article class="product-card{% unless card_variant.available %} product-card--sold-out{% endunless %}">
+    <a class="product-card__link" href="{{ card_variant.url | escape }}">
+      <div class="product-card__media">
+        {% if card_image != blank %}
+          {{
+            card_image
+            | image_url: width: 1440
+            | image_tag:
+              class: 'product-card__image',
+              widths: '240, 360, 480, 640, 800, 960, 1200, 1440',
+              sizes: image_sizes,
+              loading: image_loading,
+              alt: image_alt
+          }}
+        {% else %}
+          <div
+            class="product-card__placeholder"
+            role="img"
+            aria-label="{{ 'trailhead.media.no_image' | t: title: product.title | escape }}"
+          >
+            {{ 'product-1' | placeholder_svg_tag: 'product-card__placeholder-svg' }}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="product-card__content">
+        {% if category_label != blank %}
+          <p class="product-card__category">{{ category_label | escape }}</p>
+        {% endif %}
+
+        <h2 class="product-card__title">{{ product.title | escape }}</h2>
+
+        <div class="product-card__prices">
+          {% if card_variant.compare_at_price > card_variant.price %}
+            <span class="trailhead-visually-hidden">{{ 'trailhead.prices.regular' | t }}</span>
+            <s class="product-card__compare-price">{{ card_variant.compare_at_price | money }}</s>
+            <span class="trailhead-visually-hidden">{{ 'trailhead.prices.sale' | t }}</span>
+          {% else %}
+            <span class="trailhead-visually-hidden">{{ 'trailhead.prices.regular' | t }}</span>
+          {% endif %}
+
+          <span class="product-card__price">{{ card_variant.price | money }}</span>
+        </div>
+
+        {% render 'product-badges', variant: card_variant %}
+      </div>
+    </a>
+  </article>
+{% endif %}

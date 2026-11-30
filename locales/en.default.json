@@ -42,6 +42,30 @@
     "password": "Password",
     "enter": "Enter"
   },
+  "trailhead": {
+    "badges": {
+      "sale": "Sale",
+      "only_left": {
+        "one": "Only {{ count }} left",
+        "other": "Only {{ count }} left"
+      },
+      "sold_out": "Sold out"
+    },
+    "types": {
+      "jacket": "Jacket",
+      "tent": "Tent",
+      "boots": "Boots",
+      "pack": "Pack",
+      "accessory": "Accessory"
+    },
+    "media": {
+      "no_image": "No image available for {{ title }}"
+    },
+    "prices": {
+      "regular": "Regular price",
+      "sale": "Sale price"
+    }
+  },
   "search": {
     "title": "Search",
     "placeholder": "Search articles, pages, or products",
