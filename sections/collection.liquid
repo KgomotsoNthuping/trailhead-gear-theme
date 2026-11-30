@@ -1,6 +1,19 @@
-<h1>{{ collection.title | escape }}</h1>
+{% paginate collection.products by 12 %}
+  <header class="collection-header">
+    <h1>{{ collection.title | escape }}</h1>
 
-{% paginate collection.products by 20 %}
+    {% if paginate.items > 0 %}
+      {% liquid
+        assign first_item = paginate.current_offset | plus: 1
+        assign last_item = paginate.current_offset | plus: paginate.page_size | at_most: paginate.items
+      %}
+
+      <p class="collection-header__count">
+        {{ 'trailhead.collection.showing' | t: first: first_item, last: last_item, total: paginate.items }}
+      </p>
+    {% endif %}
+  </header>
+
   <div class="trailhead-grid">
     {% for product in collection.products %}
       {% liquid
@@ -11,10 +24,12 @@
       %}
 
       {% render 'product-card', product: product, loading: image_loading %}
+    {% else %}
+      <p class="collection-empty">{{ 'trailhead.collection.empty' | t }}</p>
     {% endfor %}
   </div>
 
-  {{ paginate | default_pagination }}
+  {% render 'pagination', paginate: paginate %}
 {% endpaginate %}
 
 {% schema %}

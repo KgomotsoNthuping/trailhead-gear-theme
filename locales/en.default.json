@@ -64,6 +64,17 @@
     "prices": {
       "regular": "Regular price",
       "sale": "Sale price"
+    },
+    "collection": {
+      "showing": "Showing {{ first }}–{{ last }} of {{ total }}",
+      "empty": "This collection has no products yet."
+    },
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {{ number }}",
+      "current_page": "Page {{ number }}, current page"
     }
   },
   "search": {

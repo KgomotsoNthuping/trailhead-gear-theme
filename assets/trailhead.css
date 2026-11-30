@@ -159,3 +159,72 @@
   background-color: #ececec;
   color: #505050;
 }
+
+.collection-header {
+  display: grid;
+  gap: 0.5rem;
+  padding-block: 1.5rem 0.5rem;
+}
+
+.collection-header__count {
+  font-size: 0.95rem;
+  opacity: 0.75;
+}
+
+.collection-empty {
+  grid-column: 1 / -1;
+  padding-block: 3rem;
+  text-align: center;
+}
+
+.pagination {
+  margin-block: 1rem 2rem;
+}
+
+.pagination__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.pagination__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid color-mix(in srgb, var(--color-foreground) 20%, transparent);
+  border-radius: 0.5rem;
+  background-color: var(--color-background);
+  color: inherit;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.pagination__link--current {
+  border-color: var(--color-foreground);
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+}
+
+a.pagination__link:hover {
+  background-color: color-mix(in srgb, var(--color-foreground) 8%, var(--color-background));
+}
+
+.pagination__link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.pagination__ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  min-height: 2.75rem;
+}
