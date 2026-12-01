@@ -1,0 +1,7 @@
+{
+  "weight": { "ownerType": "PRODUCT", "namespace": "custom", "key": "weight" },
+  "rating": { "ownerType": "PRODUCT", "namespace": "custom", "key": "waterproof_rating" },
+  "materials": { "ownerType": "PRODUCT", "namespace": "custom", "key": "materials" },
+  "chart": { "ownerType": "PRODUCT", "namespace": "custom", "key": "size_chart" },
+  "chartType": "size_chart"
+}

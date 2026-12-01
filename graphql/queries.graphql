@@ -1,3 +1,56 @@
+query ReadProductDataDefinitions(
+  $weight: MetafieldDefinitionIdentifierInput!
+  $rating: MetafieldDefinitionIdentifierInput!
+  $materials: MetafieldDefinitionIdentifierInput!
+  $chart: MetafieldDefinitionIdentifierInput!
+  $chartType: String!
+) {
+  weight: metafieldDefinition(identifier: $weight) {
+    namespace
+    key
+    ownerType
+    type { name }
+    access { storefront }
+    validations { name value }
+  }
+  rating: metafieldDefinition(identifier: $rating) {
+    namespace
+    key
+    ownerType
+    type { name }
+    access { storefront }
+    validations { name value }
+  }
+  materials: metafieldDefinition(identifier: $materials) {
+    namespace
+    key
+    ownerType
+    type { name }
+    access { storefront }
+    validations { name value }
+  }
+  chart: metafieldDefinition(identifier: $chart) {
+    namespace
+    key
+    ownerType
+    type { name }
+    access { storefront }
+    validations { name value }
+  }
+  sizeChart: metaobjectDefinitionByType(type: $chartType) {
+    id
+    type
+    access { storefront }
+    capabilities { publishable { enabled } }
+    fieldDefinitions {
+      key
+      required
+      type { name }
+      validations { name value }
+    }
+  }
+}
+
 query ListProductSpecs($first: Int! = 20, $after: String, $countLimit: Int = null) {
   productsCount(limit: $countLimit) {
     count

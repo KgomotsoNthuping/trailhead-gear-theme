@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "adminApiVersion": "2026-10",
+  "schemaSource": "https://shopify.dev/admin-graphql-direct-proxy/2026-10",
+  "normalAdminOperations": 8,
+  "adminVariableCases": 16,
+  "normalGraphqlErrors": [],
+  "allMutationsRequestUserErrors": true,
+  "definitionFixtureCases": 23,
+  "warehouseTests": true,
+  "catalogueTests": true,
+  "editorContracts": true,
+  "productContracts": true,
+  "themeFilesPreserved": 59,
+  "themeCheck": {
+    "tool": "Shopify CLI",
+    "version": "5.0.1",
+    "valid": true,
+    "issues": [],
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0
+  },
+  "diagnostics": {
+    "misspeltFieldSchemaErrors": [
+      "Cannot query field \"productTyp\" on type \"Product\". Did you mean \"productType\"?"
+    ],
+    "emptyProductProductionMarkup": "empty",
+    "unguardedEmptyProductFixtureRows": 3,
+    "scope": "Local schema and LiquidJS fixtures, not native store evidence."
+  },
+  "nativeChecks": {
+    "definitionsChecked": false,
+    "savedWeightBinding": false,
+    "storeWritesPerformed": false,
+    "remaining": [
+      "Create and inspect product definitions and Active entries",
+      "Enter six products and capture full/partial/empty product states",
+      "Save the real weight dynamic source through the editor",
+      "Run GraphQL writes, record actual costs/errors and read values back",
+      "Capture the rejected batch, all five unchanged products and both successful batches",
+      "Capture the complete empty missing-weight result",
+      "Capture one weight change across three displays and one chart edit across two jackets",
+      "Run and undo the four diagnostic cases in the store preview",
+      "Review and retain the actual editor JSON changes"
+    ]
+  }
+}

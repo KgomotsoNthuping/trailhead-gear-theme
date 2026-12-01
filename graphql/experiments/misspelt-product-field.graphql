@@ -1,0 +1,6 @@
+query BrokenProductField($id: ID!) {
+  product(id: $id) {
+    id
+    productTyp
+  }
+}

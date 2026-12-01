@@ -1,0 +1,33 @@
+{% doc %}
+  Diagnostic renderer for observing empty specification rows during a preview.
+
+  @param {product} product - The product used by this diagnostic renderer.
+
+  @example
+  {% render 'product-specs', product: product %}
+{% enddoc %}
+
+<section class="product-specs" aria-label="{{ 'trailhead.specs.heading' | t | escape }}">
+  <h2 class="product-specs__heading">{{ 'trailhead.specs.heading' | t }}</h2>
+  <dl class="product-specs__list">
+    <div class="product-specs__row">
+      <dt>{{ 'trailhead.specs.weight' | t }}</dt>
+      <dd>{% render 'product-weight', product: product %}</dd>
+    </div>
+    <div class="product-specs__row">
+      <dt>{{ 'trailhead.specs.waterproof_rating' | t }}</dt>
+      <dd>{{ product.metafields.custom.waterproof_rating.value | escape }}</dd>
+    </div>
+    <div class="product-specs__row">
+      <dt>{{ 'trailhead.specs.materials' | t }}</dt>
+      <dd>
+        <ul class="product-specs__materials">
+          {% for material in product.metafields.custom.materials.value %}
+            <li>{{ material | escape }}</li>
+          {% endfor %}
+        </ul>
+      </dd>
+    </div>
+  </dl>
+  {% render 'product-size-chart', product: product %}
+</section>

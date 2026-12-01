@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "fixtureDescription": "Synthetic definition responses and template settings. No native store definitions or bindings were created or verified.",
+  "equivalentWeightUnitsAccepted": true,
+  "ratingChoiceOrderIndependent": true,
+  "rejectedDefinitionCases": [
+    "zero weight minimum",
+    "missing weight validation",
+    "wrong weight maximum",
+    "dimension instead of weight",
+    "variant instead of product definition",
+    "wrong namespace",
+    "missing product definition",
+    "changed rating capitalization",
+    "extra rating choice",
+    "unbounded material list",
+    "product field storefront access disabled",
+    "chart storefront access disabled",
+    "active-draft capability disabled",
+    "reference restricted to another chart definition",
+    "unrestricted reference",
+    "missing chart definition",
+    "wrong chart field key",
+    "chart field not required",
+    "wrong chart list type",
+    "wrong decimal minimum",
+    "duplicate chart key",
+    "additional required chart field",
+    "partial data with GraphQL errors"
+  ],
+  "savedBindingCases": [
+    {
+      "value": "{{ product.metafields.custom.weight }}",
+      "connected": true
+    },
+    {
+      "value": "{{ product.metafields.custom.weight.value }}",
+      "connected": true
+    },
+    {
+      "value": "{{ closest.product.metafields.custom.weight.value }}",
+      "connected": true
+    },
+    {
+      "value": "1.6 kg",
+      "connected": false
+    },
+    {
+      "value": "",
+      "connected": false
+    },
+    {
+      "value": "{{ product.metafields.other.weight }}",
+      "connected": false
+    },
+    {
+      "value": "{{ product.metafields.custom.weight_label }}",
+      "connected": false
+    }
+  ],
+  "emptyTemplateHandled": true,
+  "disabledBlocksAndSectionsIgnored": true,
+  "projectContractsValid": true,
+  "cliSuccessAndFailureVerified": true,
+  "actualStoreChecks": "Pending"
+}
