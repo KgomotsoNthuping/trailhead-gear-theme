@@ -1,0 +1,179 @@
+{
+  "metafields": [
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_RIDGELINE_RAIN_JACKET_ID",
+      "namespace": "custom",
+      "key": "weight",
+      "type": "weight",
+      "value": "{\"value\":420,\"unit\":\"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_SUMMIT_DOWN_JACKET_ID",
+      "namespace": "custom",
+      "key": "weight",
+      "type": "weight",
+      "value": "{\"value\":380,\"unit\":\"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_FYNBOS_FLEECE_ID",
+      "namespace": "custom",
+      "key": "weight",
+      "type": "weight",
+      "value": "{\"value\":350,\"unit\":\"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_KAROO_WINDBREAKER_ID",
+      "namespace": "custom",
+      "key": "weight",
+      "type": "weight",
+      "value": "{\"value\":180,\"unit\":\"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_DRAKENSBERG_INSULATED_VEST_ID",
+      "namespace": "custom",
+      "key": "weight",
+      "type": "weight",
+      "value": "{\"value\":260,\"unit\":\"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_COASTAL_SOFTSHELL_ID",
+      "namespace": "custom",
+      "key": "weight",
+      "type": "weight",
+      "value": "{\"value\":450,\"unit\":\"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_BASECAMP_DOME_TENT_ID",
+      "namespace": "custom",
+      "key": "weight",
+      "type": "weight",
+      "value": "{\"value\":3.2,\"unit\":\"kilograms\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_ULTRALIGHT_TRAIL_TENT_ID",
+      "namespace": "custom",
+      "key": "weight",
+      "type": "weight",
+      "value": "{\"value\":1.1,\"unit\":\"kilograms\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_FAMILY_CABIN_TENT_ID",
+      "namespace": "custom",
+      "key": "weight",
+      "type": "weight",
+      "value": "{\"value\":9.5,\"unit\":\"kilograms\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_BIVVY_SHELTER_ID",
+      "namespace": "custom",
+      "key": "weight",
+      "type": "weight",
+      "value": "{\"value\":600,\"unit\":\"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_STORM_TARP_ID",
+      "namespace": "custom",
+      "key": "weight",
+      "type": "weight",
+      "value": "{\"value\":700,\"unit\":\"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_AMATOLA_HIKING_BOOT_ID",
+      "namespace": "custom",
+      "key": "weight",
+      "type": "weight",
+      "value": "{\"value\":1.3,\"unit\":\"kilograms\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_TRAIL_RUNNER_ID",
+      "namespace": "custom",
+      "key": "weight",
+      "type": "weight",
+      "value": "{\"value\":640,\"unit\":\"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_OTTER_APPROACH_SHOE_ID",
+      "namespace": "custom",
+      "key": "weight",
+      "type": "weight",
+      "value": "{\"value\":800,\"unit\":\"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_CAMP_SLIDE_ID",
+      "namespace": "custom",
+      "key": "weight",
+      "type": "weight",
+      "value": "{\"value\":300,\"unit\":\"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_DAYPACK_25_L_ID",
+      "namespace": "custom",
+      "key": "weight",
+      "type": "weight",
+      "value": "{\"value\":750,\"unit\":\"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_TREK_PACK_45_L_ID",
+      "namespace": "custom",
+      "key": "weight",
+      "type": "weight",
+      "value": "{\"value\":1.6,\"unit\":\"kilograms\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_EXPEDITION_PACK_65_L_ID",
+      "namespace": "custom",
+      "key": "weight",
+      "type": "weight",
+      "value": "{\"value\":2.1,\"unit\":\"kilograms\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_HYDRATION_PACK_10_L_ID",
+      "namespace": "custom",
+      "key": "weight",
+      "type": "weight",
+      "value": "{\"value\":450,\"unit\":\"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_DRY_BAG_SET_ID",
+      "namespace": "custom",
+      "key": "weight",
+      "type": "weight",
+      "value": "{\"value\":300,\"unit\":\"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_TRAIL_HEADLAMP_ID",
+      "namespace": "custom",
+      "key": "weight",
+      "type": "weight",
+      "value": "{\"value\":90,\"unit\":\"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_CAMP_STOVE_ID",
+      "namespace": "custom",
+      "key": "weight",
+      "type": "weight",
+      "value": "{\"value\":400,\"unit\":\"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_TITANIUM_SPORK_ID",
+      "namespace": "custom",
+      "key": "weight",
+      "type": "weight",
+      "value": "{\"value\":20,\"unit\":\"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_TREKKING_POLES_ID",
+      "namespace": "custom",
+      "key": "weight",
+      "type": "weight",
+      "value": "{\"value\":520,\"unit\":\"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_SLEEPING_MAT_ID",
+      "namespace": "custom",
+      "key": "weight",
+      "type": "weight",
+      "value": "{\"value\":480,\"unit\":\"grams\"}"
+    }
+  ]
+}

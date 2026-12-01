@@ -1,0 +1,39 @@
+{
+  "metafields": [
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_SLEEPING_BAG_5_C_ID",
+      "namespace": "custom",
+      "key": "weight",
+      "type": "weight",
+      "value": "{\"value\":1.4,\"unit\":\"kilograms\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_WATER_FILTER_ID",
+      "namespace": "custom",
+      "key": "weight",
+      "type": "weight",
+      "value": "{\"value\":110,\"unit\":\"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_GAITERS_ID",
+      "namespace": "custom",
+      "key": "weight",
+      "type": "weight",
+      "value": "{\"value\":200,\"unit\":\"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_FIRST_AID_KIT_ID",
+      "namespace": "custom",
+      "key": "weight",
+      "type": "weight",
+      "value": "{\"value\":350,\"unit\":\"grams\"}"
+    },
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_TRAIL_MAP_DRAKENSBERG_NORTH_ID",
+      "namespace": "custom",
+      "key": "weight",
+      "type": "weight",
+      "value": "{\"value\":60,\"unit\":\"grams\"}"
+    }
+  ]
+}

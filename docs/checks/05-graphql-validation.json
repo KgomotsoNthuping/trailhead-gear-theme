@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "adminApiVersion": "2026-10",
+  "schemaSource": "https://shopify.dev/admin-graphql-direct-proxy/2026-10",
+  "adminOperationsValid": true,
+  "variableCases": [
+    {
+      "file": "graphql/variables/weights-batch-01.json",
+      "inputs": 25,
+      "inputShapeValid": true,
+      "actualIDsPresent": false
+    },
+    {
+      "file": "graphql/variables/experiments/weights-batch-02-invalid.json",
+      "inputs": 5,
+      "inputShapeValid": true,
+      "actualIDsPresent": false
+    },
+    {
+      "file": "graphql/variables/weights-batch-02.json",
+      "inputs": 5,
+      "inputShapeValid": true,
+      "actualIDsPresent": false
+    }
+  ],
+  "allInputsWithin25Limit": true,
+  "namespace": "custom",
+  "key": "weight",
+  "type": "weight",
+  "weightValuesAreJsonStrings": true,
+  "placeholderIDsOnly": true,
+  "nativeStoreWritesPerformed": false,
+  "note": "The negative input passes GraphQL shape validation. Its rejection must come from the real store definition minimum; native responses and costs remain pending."
+}

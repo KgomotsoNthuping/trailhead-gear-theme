@@ -1,0 +1,182 @@
+[
+  {
+    "title": "Ridgeline Rain Jacket",
+    "handle": "ridgeline-rain-jacket",
+    "value": 420,
+    "unit": "grams"
+  },
+  {
+    "title": "Summit Down Jacket",
+    "handle": "summit-down-jacket",
+    "value": 380,
+    "unit": "grams"
+  },
+  {
+    "title": "Fynbos Fleece",
+    "handle": "fynbos-fleece",
+    "value": 350,
+    "unit": "grams"
+  },
+  {
+    "title": "Karoo Windbreaker",
+    "handle": "karoo-windbreaker",
+    "value": 180,
+    "unit": "grams"
+  },
+  {
+    "title": "Drakensberg Insulated Vest",
+    "handle": "drakensberg-insulated-vest",
+    "value": 260,
+    "unit": "grams"
+  },
+  {
+    "title": "Coastal Softshell",
+    "handle": "coastal-softshell",
+    "value": 450,
+    "unit": "grams"
+  },
+  {
+    "title": "Basecamp Dome Tent",
+    "handle": "basecamp-dome-tent",
+    "value": 3.2,
+    "unit": "kilograms"
+  },
+  {
+    "title": "Ultralight Trail Tent",
+    "handle": "ultralight-trail-tent",
+    "value": 1.1,
+    "unit": "kilograms"
+  },
+  {
+    "title": "Family Cabin Tent",
+    "handle": "family-cabin-tent",
+    "value": 9.5,
+    "unit": "kilograms"
+  },
+  {
+    "title": "Bivvy Shelter",
+    "handle": "bivvy-shelter",
+    "value": 600,
+    "unit": "grams"
+  },
+  {
+    "title": "Storm Tarp",
+    "handle": "storm-tarp",
+    "value": 700,
+    "unit": "grams"
+  },
+  {
+    "title": "Amatola Hiking Boot",
+    "handle": "amatola-hiking-boot",
+    "value": 1.3,
+    "unit": "kilograms"
+  },
+  {
+    "title": "Trail Runner",
+    "handle": "trail-runner",
+    "value": 640,
+    "unit": "grams"
+  },
+  {
+    "title": "Otter Approach Shoe",
+    "handle": "otter-approach-shoe",
+    "value": 800,
+    "unit": "grams"
+  },
+  {
+    "title": "Camp Slide",
+    "handle": "camp-slide",
+    "value": 300,
+    "unit": "grams"
+  },
+  {
+    "title": "Daypack 25 L",
+    "handle": "daypack-25-l",
+    "value": 750,
+    "unit": "grams"
+  },
+  {
+    "title": "Trek Pack 45 L",
+    "handle": "trek-pack-45-l",
+    "value": 1.6,
+    "unit": "kilograms"
+  },
+  {
+    "title": "Expedition Pack 65 L",
+    "handle": "expedition-pack-65-l",
+    "value": 2.1,
+    "unit": "kilograms"
+  },
+  {
+    "title": "Hydration Pack 10 L",
+    "handle": "hydration-pack-10-l",
+    "value": 450,
+    "unit": "grams"
+  },
+  {
+    "title": "Dry Bag Set",
+    "handle": "dry-bag-set",
+    "value": 300,
+    "unit": "grams"
+  },
+  {
+    "title": "Trail Headlamp",
+    "handle": "trail-headlamp",
+    "value": 90,
+    "unit": "grams"
+  },
+  {
+    "title": "Camp Stove",
+    "handle": "camp-stove",
+    "value": 400,
+    "unit": "grams"
+  },
+  {
+    "title": "Titanium Spork",
+    "handle": "titanium-spork",
+    "value": 20,
+    "unit": "grams"
+  },
+  {
+    "title": "Trekking Poles",
+    "handle": "trekking-poles",
+    "value": 520,
+    "unit": "grams"
+  },
+  {
+    "title": "Sleeping Mat",
+    "handle": "sleeping-mat",
+    "value": 480,
+    "unit": "grams"
+  },
+  {
+    "title": "Sleeping Bag -5 C",
+    "handle": "sleeping-bag-5-c",
+    "value": 1.4,
+    "unit": "kilograms"
+  },
+  {
+    "title": "Water Filter",
+    "handle": "water-filter",
+    "value": 110,
+    "unit": "grams"
+  },
+  {
+    "title": "Gaiters",
+    "handle": "gaiters",
+    "value": 200,
+    "unit": "grams"
+  },
+  {
+    "title": "First Aid Kit",
+    "handle": "first-aid-kit",
+    "value": 350,
+    "unit": "grams"
+  },
+  {
+    "title": "Trail Map: Drakensberg North",
+    "handle": "trail-map-drakensberg-north",
+    "value": 60,
+    "unit": "grams"
+  }
+]
