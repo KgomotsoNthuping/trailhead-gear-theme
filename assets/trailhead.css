@@ -511,6 +511,11 @@ a.pagination__link:hover {
   line-height: 1.2;
 }
 
+.trail-stat__unit {
+  font-size: 0.55em;
+  font-weight: 500;
+}
+
 .trail-stat__label {
   font-size: 0.95rem;
   line-height: 1.5;

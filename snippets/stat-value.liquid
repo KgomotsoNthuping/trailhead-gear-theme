@@ -1,0 +1,42 @@
+{% doc %}
+  Renders an escaped stat value, optionally making its trailing unit smaller.
+  Values without a numeric-looking prefix and a separate unit stay unchanged.
+
+  @param {string} value - The original complete stat value.
+  @param {boolean} [small_unit] - Whether to use a smaller unit; defaults to true.
+
+  @example
+  {% render 'stat-value', value: '20 000 mm', small_unit: true %}
+{% enddoc %}
+
+{%- liquid
+  assign display_value = value | strip
+  assign number = display_value
+  assign unit = ''
+  unless small_unit == false
+    assign words = display_value | split: ' '
+    if words.size > 1
+      assign candidate_unit = words | last
+      assign unit_letters = candidate_unit | remove: '0' | remove: '1' | remove: '2' | remove: '3' | remove: '4' | remove: '5' | remove: '6' | remove: '7' | remove: '8' | remove: '9' | remove: '.' | remove: ',' | remove: '+' | remove: '-'
+      assign number_length = display_value.size | minus: candidate_unit.size
+      assign candidate_number = display_value | slice: 0, number_length | strip
+      assign unsigned_number = candidate_number
+      assign first_character = unsigned_number | slice: 0, 1
+      if first_character == '+' or first_character == '-'
+        assign unsigned_number = unsigned_number | slice: 1, display_value.size
+      endif
+      assign normalized_number = unsigned_number | replace: ' ', ' ' | replace: ' ', ' '
+      assign number_letters = normalized_number | remove: '0' | remove: '1' | remove: '2' | remove: '3' | remove: '4' | remove: '5' | remove: '6' | remove: '7' | remove: '8' | remove: '9' | remove: ' ' | remove: '.' | remove: ','
+      assign number_digits = normalized_number | remove: ' ' | remove: '.' | remove: ','
+      if unit_letters != blank and number_letters == blank and number_digits != blank
+        assign number = candidate_number
+        assign unit = candidate_unit
+      endif
+    endif
+  endunless
+-%}
+{%- if unit != blank -%}
+  <span class="trail-stat__number">{{ number | escape }}</span>{{ ' ' }}<span class="trail-stat__unit">{{ unit | escape }}</span>
+{%- else -%}
+  {{- display_value | escape -}}
+{%- endif -%}

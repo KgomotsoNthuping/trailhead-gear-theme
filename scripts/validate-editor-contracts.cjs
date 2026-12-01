@@ -19,7 +19,7 @@ const expectedBlocks = {
   group: { layout_direction: 'select', alignment: 'select', padding: 'range', gap: 'range' },
   'trail-image': { image: 'image_picker', image_ratio: 'select' },
   'trail-button': { label: 'text', link: 'url', style: 'select' },
-  stat: { value: 'text', label: 'text' },
+  stat: { value: 'text', label: 'text', small_unit: 'checkbox' },
   'gear-pick': { product: 'product' },
   '_trail-heading': { text: 'text', show_heading: 'checkbox' }
 };

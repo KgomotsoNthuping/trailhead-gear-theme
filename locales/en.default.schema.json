@@ -113,7 +113,9 @@
         "name": "Stat",
         "value": "Value",
         "info": "Include the unit, for example 1.6 kg or 20 000 mm. A value and label are both required.",
-        "label": "Label"
+        "label": "Label",
+        "small_unit": "Smaller unit",
+        "small_unit_info": "Makes the last unit smaller in values such as 1.6 kg or 20 000 mm. Use a space before the unit. Turn off to keep one text size."
       },
       "gear": {
         "name": "Gear pick",
