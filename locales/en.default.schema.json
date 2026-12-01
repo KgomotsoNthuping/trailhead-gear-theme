@@ -119,6 +119,41 @@
         "name": "Gear pick",
         "product": "Product",
         "info": "Choose a product to show its current card, price and stock badges."
+      },
+      "heading": {
+        "name": "Section heading",
+        "text": "Heading",
+        "show": "Show heading",
+        "info": "The heading stays first. Turn this off to hide it from shoppers; you can edit it here again later."
+      }
+    },
+    "section": {
+      "name": "Trail-ready",
+      "headers": {
+        "content": "Content",
+        "layout": "Layout",
+        "colours": "Colours",
+        "spacing": "Spacing"
+      },
+      "content_info": "The heading stays first. Add a Row or Column, then add content inside it. Drag the groups to change their order.",
+      "layout": "Layout",
+      "layout_info": "Stacked places each group below the last. Split places groups in two columns on wider screens and stacks them on smaller screens.",
+      "stacked": "Stacked",
+      "split": "Split",
+      "split_ratio": "Column proportions",
+      "split_ratio_info": "Applies to each pair of groups on wider screens. A single populated group fills the width.",
+      "balanced": "Balanced (1:1)",
+      "first_wide": "First wider (2:1)",
+      "second_wide": "Second wider (1:2)",
+      "colour_scheme": "Colour scheme",
+      "colour_info": "Choose a palette from Trailhead colour schemes in Theme settings.",
+      "gap": "Space between content",
+      "gap_info": "Space below the heading and between the content groups.",
+      "padding_top": "Top padding",
+      "padding_bottom": "Bottom padding",
+      "presets": {
+        "stats": "Trail-ready: Stats and gear",
+        "story": "Trail-ready: Image and story"
       }
     }
   }

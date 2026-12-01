@@ -1,0 +1,341 @@
+{% capture trail_heading %}
+  {% content_for 'block', type: '_trail-heading', id: 'heading' %}
+{% endcapture %}
+{% capture trail_content %}
+  {% content_for 'blocks' %}
+{% endcapture %}
+{% liquid
+  assign trail_heading = trail_heading | strip
+  assign trail_content = trail_content | strip
+%}
+
+{% if trail_heading != blank or trail_content != blank or request.design_mode %}
+  <div
+    class="trail-ready full-width color-{{ section.settings.color_scheme | escape }}"
+    style="--trail-ready-gap: {{ section.settings.gap }}px; --trail-ready-padding-top: {{ section.settings.padding_top }}px; --trail-ready-padding-bottom: {{ section.settings.padding_bottom }}px;"
+  >
+    <div class="trail-ready__inner">
+      {{ trail_heading }}
+      {% if trail_content != blank or request.design_mode %}
+        <div class="trail-ready__content trail-ready__content--{{ section.settings.layout }} trail-ready__content--{{ section.settings.split_ratio }}">
+          {% if trail_content != blank %}
+            {{ trail_content }}
+          {% else %}
+            <p class="trailhead-editor-note">{{ 'trailhead.editor.section_empty' | t }}</p>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:trailhead.section.name",
+  "tag": "section",
+  "class": "trail-ready-section",
+  "blocks": [
+    {
+      "type": "group"
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:trailhead.section.headers.content"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:trailhead.section.content_info"
+    },
+    {
+      "type": "header",
+      "content": "t:trailhead.section.headers.layout"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:trailhead.section.layout",
+      "info": "t:trailhead.section.layout_info",
+      "default": "stacked",
+      "options": [
+        {
+          "value": "stacked",
+          "label": "t:trailhead.section.stacked"
+        },
+        {
+          "value": "split",
+          "label": "t:trailhead.section.split"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "split_ratio",
+      "label": "t:trailhead.section.split_ratio",
+      "info": "t:trailhead.section.split_ratio_info",
+      "visible_if": "{{ section.settings.layout == 'split' }}",
+      "default": "balanced",
+      "options": [
+        {
+          "value": "balanced",
+          "label": "t:trailhead.section.balanced"
+        },
+        {
+          "value": "first-wide",
+          "label": "t:trailhead.section.first_wide"
+        },
+        {
+          "value": "second-wide",
+          "label": "t:trailhead.section.second_wide"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:trailhead.section.headers.colours"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:trailhead.section.colour_scheme",
+      "info": "t:trailhead.section.colour_info",
+      "default": "trail-light"
+    },
+    {
+      "type": "header",
+      "content": "t:trailhead.section.headers.spacing"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "t:trailhead.section.gap",
+      "info": "t:trailhead.section.gap_info",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:trailhead.section.padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:trailhead.section.padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:trailhead.section.presets.stats",
+      "settings": {
+        "layout": "split",
+        "split_ratio": "balanced",
+        "gap": 24,
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "color_scheme": "night-camp"
+      },
+      "blocks": [
+        {
+          "type": "_trail-heading",
+          "id": "heading",
+          "static": true,
+          "settings": {
+            "text": "Built for the Drakensberg",
+            "show_heading": true
+          }
+        },
+        {
+          "type": "group",
+          "settings": {
+            "layout_direction": "group--vertical",
+            "alignment": "flex-start",
+            "padding": 0,
+            "gap": 24
+          },
+          "blocks": [
+            {
+              "type": "group",
+              "settings": {
+                "layout_direction": "group--horizontal",
+                "alignment": "flex-start",
+                "padding": 0,
+                "gap": 20
+              },
+              "blocks": [
+                {
+                  "type": "group",
+                  "settings": {
+                    "layout_direction": "group--vertical",
+                    "alignment": "flex-start",
+                    "padding": 0,
+                    "gap": 12
+                  },
+                  "blocks": [
+                    {
+                      "type": "stat",
+                      "settings": {
+                        "value": "1.6 kg",
+                        "label": "Pack weight"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "group",
+                  "settings": {
+                    "layout_direction": "group--vertical",
+                    "alignment": "flex-start",
+                    "padding": 0,
+                    "gap": 12
+                  },
+                  "blocks": [
+                    {
+                      "type": "stat",
+                      "settings": {
+                        "value": "20 000 mm",
+                        "label": "Waterproof rating"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "group",
+                  "settings": {
+                    "layout_direction": "group--vertical",
+                    "alignment": "flex-start",
+                    "padding": 0,
+                    "gap": 12
+                  },
+                  "blocks": [
+                    {
+                      "type": "stat",
+                      "settings": {
+                        "value": "2 years",
+                        "label": "Warranty"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "settings": {
+                "text": "From wet trails to high passes, find dependable gear for the journey ahead.",
+                "text_style": "text--normal",
+                "alignment": "left"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "settings": {
+            "layout_direction": "group--vertical",
+            "alignment": "flex-start",
+            "padding": 0,
+            "gap": 20
+          },
+          "blocks": [
+            {
+              "type": "gear-pick",
+              "settings": {
+                "product": "trek-pack-45-l"
+              }
+            },
+            {
+              "type": "trail-button",
+              "settings": {
+                "label": "Explore Camping",
+                "link": "shopify://collections/camping",
+                "style": "solid"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "t:trailhead.section.presets.story",
+      "settings": {
+        "layout": "split",
+        "split_ratio": "balanced",
+        "gap": 24,
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "color_scheme": "trail-light"
+      },
+      "blocks": [
+        {
+          "type": "_trail-heading",
+          "id": "heading",
+          "static": true,
+          "settings": {
+            "text": "Made for the trail ahead",
+            "show_heading": true
+          }
+        },
+        {
+          "type": "group",
+          "settings": {
+            "layout_direction": "group--vertical",
+            "alignment": "flex-start",
+            "padding": 0,
+            "gap": 20
+          },
+          "blocks": [
+            {
+              "type": "trail-image",
+              "settings": {
+                "image_ratio": "landscape"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "settings": {
+            "layout_direction": "group--vertical",
+            "alignment": "flex-start",
+            "padding": 0,
+            "gap": 20
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "settings": {
+                "text": "Trailhead Gear equips everyday explorers for South African trails. Pack for the weekend, find your footing and make room for the next adventure.",
+                "text_style": "text--normal",
+                "alignment": "left"
+              }
+            },
+            {
+              "type": "trail-button",
+              "settings": {
+                "label": "Explore Footwear",
+                "link": "shopify://collections/footwear",
+                "style": "outline"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

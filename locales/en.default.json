@@ -110,7 +110,10 @@
       "button_label_empty": "Add a button label.",
       "button_link_empty": "Choose a button link.",
       "stat_empty": "Add both a value and a label to show this stat.",
-      "gear_empty": "Choose a product to show this gear pick."
+      "gear_empty": "Choose a product to show this gear pick.",
+      "heading_empty": "Add heading text to show this heading.",
+      "heading_hidden": "This heading is hidden from shoppers. Turn on Show heading to display it.",
+      "section_empty": "Add a Row or Column, then add content inside it."
     }
   },
   "search": {

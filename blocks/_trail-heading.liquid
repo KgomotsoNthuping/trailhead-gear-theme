@@ -1,0 +1,58 @@
+{% doc %}
+  Renders Trail-ready's fixed first heading with editable text and visibility.
+  Empty or hidden headings show a selectable note only in the theme editor.
+
+  @example
+  {% content_for 'block', type: '_trail-heading', id: 'heading' %}
+{% enddoc %}
+
+{% liquid
+  assign heading_text = block.settings.text | strip
+  assign heading_has_content = false
+  if block.settings.show_heading and heading_text != blank
+    assign heading_has_content = true
+  endif
+%}
+
+{% if heading_has_content or request.design_mode %}
+  <div class="trail-ready__heading" {{ block.shopify_attributes }}>
+    {% if heading_has_content %}
+      <h2 class="trail-ready__title">{{ heading_text | escape }}</h2>
+    {% elsif block.settings.show_heading %}
+      <p class="trailhead-editor-note">{{ 'trailhead.editor.heading_empty' | t }}</p>
+    {% else %}
+      <p class="trailhead-editor-note">{{ 'trailhead.editor.heading_hidden' | t }}</p>
+    {% endif %}
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:trailhead.blocks.heading.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:trailhead.blocks.heading.text",
+      "default": "Ready for your next trail"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heading",
+      "label": "t:trailhead.blocks.heading.show",
+      "default": true,
+      "info": "t:trailhead.blocks.heading.info"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:trailhead.blocks.heading.name",
+      "settings": {
+        "text": "Ready for your next trail",
+        "show_heading": true
+      }
+    }
+  ]
+}
+{% endschema %}
