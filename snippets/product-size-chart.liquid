@@ -1,0 +1,67 @@
+{% doc %}
+  Renders the size chart referenced by this product as an accessible table.
+  Unavailable entries, incomplete fields and misaligned rows render no markup.
+
+  @param {product} product - The product referencing a shared size chart.
+
+  @example
+  {% render 'product-size-chart', product: product %}
+{% enddoc %}
+
+{% liquid
+  assign chart_reference = product.metafields.custom.size_chart
+  assign chart = chart_reference.value
+  assign chart_title = chart.title.value | strip
+  assign chart_measurement_label = chart.measurement_label.value | strip
+  assign chart_sizes = chart.sizes.value
+  assign chart_measurements = chart.measurements_cm.value
+  assign chart_ready = false
+
+  if chart_reference.type == 'metaobject_reference' and chart != blank
+    if chart_title != blank and chart_measurement_label != blank
+      if chart.sizes.type == 'list.single_line_text_field' and chart.measurements_cm.type == 'list.number_decimal'
+        if chart_sizes != blank and chart_sizes.size == chart_measurements.size
+          assign chart_ready = true
+          for size in chart_sizes
+            assign chart_size_label = size | strip
+            assign chart_measurement = chart_measurements[forloop.index0]
+            if chart_size_label == blank or chart_measurement == blank or chart_measurement <= 0
+              assign chart_ready = false
+              break
+            endif
+          endfor
+        endif
+      endif
+    endif
+  endif
+%}
+
+{% if chart_ready %}
+  <div class="product-size-chart">
+    <h3 class="product-size-chart__heading">{{ 'trailhead.specs.size_chart' | t }}</h3>
+    <div
+      class="product-size-chart__scroll"
+      role="region"
+      aria-label="{{ 'trailhead.specs.size_chart_for' | t: title: chart_title | escape }}"
+      tabindex="0"
+    >
+      <table class="product-size-chart__table">
+        <caption>{{ chart_title | escape }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'trailhead.specs.size' | t }}</th>
+            <th scope="col">{{ chart_measurement_label | escape }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for size in chart_sizes %}
+            <tr>
+              <th scope="row">{{ size | strip | escape }}</th>
+              <td>{{ chart_measurements[forloop.index0] | escape }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endif %}

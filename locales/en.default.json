@@ -114,6 +114,15 @@
       "heading_empty": "Add heading text to show this heading.",
       "heading_hidden": "This heading is hidden from shoppers. Turn on Show heading to display it.",
       "section_empty": "Add a Row or Column, then add content inside it."
+    },
+    "specs": {
+      "heading": "Specifications",
+      "weight": "Weight",
+      "waterproof_rating": "Waterproof rating",
+      "materials": "Materials",
+      "size_chart": "Size chart",
+      "size": "Size",
+      "size_chart_for": "Size chart: {{ title }}"
     }
   },
   "search": {

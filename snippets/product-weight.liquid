@@ -1,0 +1,14 @@
+{% doc %}
+  Renders the product's typed shopper weight with Shopify's unit formatting.
+  Missing weights render no markup. Variant shipping weight is not used.
+
+  @param {product} product - The product whose weight should be displayed.
+
+  @example
+  {% render 'product-weight', product: product %}
+{% enddoc %}
+
+{%- assign product_weight = product.metafields.custom.weight -%}
+{%- if product_weight.type == 'weight' and product_weight.value != blank -%}
+  {{- product_weight | metafield_tag -}}
+{%- endif -%}

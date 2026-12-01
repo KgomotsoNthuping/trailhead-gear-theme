@@ -1,0 +1,66 @@
+{% doc %}
+  Renders this product's populated specifications and referenced size chart.
+  Empty fields and an entirely empty specification section render no markup.
+
+  @param {product} product - The product whose custom specifications are shown.
+
+  @example
+  {% render 'product-specs', product: product %}
+{% enddoc %}
+
+{% capture spec_weight %}
+  {% render 'product-weight', product: product %}
+{% endcapture %}
+{% capture spec_chart %}
+  {% render 'product-size-chart', product: product %}
+{% endcapture %}
+{% liquid
+  assign spec_weight = spec_weight | strip
+  assign spec_chart = spec_chart | strip
+  assign rating_metafield = product.metafields.custom.waterproof_rating
+  assign spec_rating = ''
+  if rating_metafield.type == 'single_line_text_field'
+    assign spec_rating = rating_metafield.value | strip
+  endif
+  assign materials_metafield = product.metafields.custom.materials
+%}
+{% capture spec_materials %}
+  {% if materials_metafield.type == 'list.single_line_text_field' %}
+    {% for material in materials_metafield.value %}
+      {% assign material_name = material | strip %}
+      {% if material_name != blank %}
+        <li>{{ material_name | escape }}</li>
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+{% endcapture %}
+{% assign spec_materials = spec_materials | strip %}
+
+{% if spec_weight != blank or spec_rating != blank or spec_materials != blank or spec_chart != blank %}
+  <section class="product-specs" aria-label="{{ 'trailhead.specs.heading' | t | escape }}">
+    <h2 class="product-specs__heading">{{ 'trailhead.specs.heading' | t }}</h2>
+    {% if spec_weight != blank or spec_rating != blank or spec_materials != blank %}
+      <dl class="product-specs__list">
+        {% if spec_weight != blank %}
+          <div class="product-specs__row">
+            <dt>{{ 'trailhead.specs.weight' | t }}</dt>
+            <dd>{{ spec_weight }}</dd>
+          </div>
+        {% endif %}
+        {% if spec_rating != blank %}
+          <div class="product-specs__row">
+            <dt>{{ 'trailhead.specs.waterproof_rating' | t }}</dt>
+            <dd>{{ spec_rating | escape }}</dd>
+          </div>
+        {% endif %}
+        {% if spec_materials != blank %}
+          <div class="product-specs__row">
+            <dt>{{ 'trailhead.specs.materials' | t }}</dt>
+            <dd><ul class="product-specs__materials">{{ spec_materials }}</ul></dd>
+          </div>
+        {% endif %}
+      </dl>
+    {% endif %}
+    {{ spec_chart }}
+  </section>
+{% endif %}

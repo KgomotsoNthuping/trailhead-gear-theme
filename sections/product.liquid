@@ -61,6 +61,8 @@
       <div class="product-detail__description">{{ product.description }}</div>
     {% endif %}
 
+    {% render 'product-specs', product: product %}
+
     <form method="get" action="{{ product.url | escape }}" class="product-detail__variant-form">
       <label for="Variant-{{ section.id }}">{{ 'trailhead.products.variant' | t }}</label>
       <select id="Variant-{{ section.id }}" name="variant">

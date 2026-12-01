@@ -1,0 +1,325 @@
+{
+  "passed": true,
+  "fixtureDescription": "Local synthetic typed-metafield and reference fixtures. metafield_tag is modelled from Shopify output; native admin values and live storefront proof remain pending.",
+  "populatedSpecCombinations": [
+    {
+      "mask": 0,
+      "sectionCount": 0,
+      "rows": 0,
+      "dlCount": 0,
+      "chartCount": 0,
+      "materialCount": 0,
+      "blankTerms": false
+    },
+    {
+      "mask": 1,
+      "sectionCount": 1,
+      "rows": 1,
+      "dlCount": 1,
+      "chartCount": 0,
+      "materialCount": 0,
+      "blankTerms": false
+    },
+    {
+      "mask": 2,
+      "sectionCount": 1,
+      "rows": 1,
+      "dlCount": 1,
+      "chartCount": 0,
+      "materialCount": 0,
+      "blankTerms": false
+    },
+    {
+      "mask": 3,
+      "sectionCount": 1,
+      "rows": 2,
+      "dlCount": 1,
+      "chartCount": 0,
+      "materialCount": 0,
+      "blankTerms": false
+    },
+    {
+      "mask": 4,
+      "sectionCount": 1,
+      "rows": 1,
+      "dlCount": 1,
+      "chartCount": 0,
+      "materialCount": 2,
+      "blankTerms": false
+    },
+    {
+      "mask": 5,
+      "sectionCount": 1,
+      "rows": 2,
+      "dlCount": 1,
+      "chartCount": 0,
+      "materialCount": 2,
+      "blankTerms": false
+    },
+    {
+      "mask": 6,
+      "sectionCount": 1,
+      "rows": 2,
+      "dlCount": 1,
+      "chartCount": 0,
+      "materialCount": 2,
+      "blankTerms": false
+    },
+    {
+      "mask": 7,
+      "sectionCount": 1,
+      "rows": 3,
+      "dlCount": 1,
+      "chartCount": 0,
+      "materialCount": 2,
+      "blankTerms": false
+    },
+    {
+      "mask": 8,
+      "sectionCount": 1,
+      "rows": 0,
+      "dlCount": 0,
+      "chartCount": 1,
+      "materialCount": 0,
+      "blankTerms": false
+    },
+    {
+      "mask": 9,
+      "sectionCount": 1,
+      "rows": 1,
+      "dlCount": 1,
+      "chartCount": 1,
+      "materialCount": 0,
+      "blankTerms": false
+    },
+    {
+      "mask": 10,
+      "sectionCount": 1,
+      "rows": 1,
+      "dlCount": 1,
+      "chartCount": 1,
+      "materialCount": 0,
+      "blankTerms": false
+    },
+    {
+      "mask": 11,
+      "sectionCount": 1,
+      "rows": 2,
+      "dlCount": 1,
+      "chartCount": 1,
+      "materialCount": 0,
+      "blankTerms": false
+    },
+    {
+      "mask": 12,
+      "sectionCount": 1,
+      "rows": 1,
+      "dlCount": 1,
+      "chartCount": 1,
+      "materialCount": 2,
+      "blankTerms": false
+    },
+    {
+      "mask": 13,
+      "sectionCount": 1,
+      "rows": 2,
+      "dlCount": 1,
+      "chartCount": 1,
+      "materialCount": 2,
+      "blankTerms": false
+    },
+    {
+      "mask": 14,
+      "sectionCount": 1,
+      "rows": 2,
+      "dlCount": 1,
+      "chartCount": 1,
+      "materialCount": 2,
+      "blankTerms": false
+    },
+    {
+      "mask": 15,
+      "sectionCount": 1,
+      "rows": 3,
+      "dlCount": 1,
+      "chartCount": 1,
+      "materialCount": 2,
+      "blankTerms": false
+    }
+  ],
+  "emptyCases": 5,
+  "invalidChartCases": [
+    {
+      "name": "missing caption",
+      "incompleteChartHidden": true,
+      "otherSpecsRetained": true
+    },
+    {
+      "name": "missing measurement heading",
+      "incompleteChartHidden": true,
+      "otherSpecsRetained": true
+    },
+    {
+      "name": "empty sizes",
+      "incompleteChartHidden": true,
+      "otherSpecsRetained": true
+    },
+    {
+      "name": "mismatched row counts",
+      "incompleteChartHidden": true,
+      "otherSpecsRetained": true
+    },
+    {
+      "name": "empty row label",
+      "incompleteChartHidden": true,
+      "otherSpecsRetained": true
+    },
+    {
+      "name": "missing row value",
+      "incompleteChartHidden": true,
+      "otherSpecsRetained": true
+    },
+    {
+      "name": "zero row value",
+      "incompleteChartHidden": true,
+      "otherSpecsRetained": true
+    },
+    {
+      "name": "negative row value",
+      "incompleteChartHidden": true,
+      "otherSpecsRetained": true
+    },
+    {
+      "name": "wrong measurement list type",
+      "incompleteChartHidden": true,
+      "otherSpecsRetained": true
+    }
+  ],
+  "unavailableReferences": [
+    "draft/deleted modelled as nil"
+  ],
+  "materialsBlanksSkipped": true,
+  "formattedWeightFixtures": [
+    "1.6 kg",
+    "420 g",
+    "3.2 kg",
+    "20 g"
+  ],
+  "shippingWeightIgnored": true,
+  "escapedMerchantValues": true,
+  "localizedInterfaceLabels": true,
+  "directReferenceOnly": true,
+  "sharedChartUpdateFixture": "One object edit changed both local jacket renders from 100 to 102 cm.",
+  "namedScenarios": {
+    "trek": "All specs and Packs table",
+    "campSlide": "Weight only",
+    "trailMapBeforeBatch": "No specs markup",
+    "trailMapAfterCorrectedBatch": "60 g only"
+  },
+  "layouts": [
+    {
+      "viewport": 320,
+      "scheme": "trail-light",
+      "overflow": false,
+      "text": "rgb(23, 38, 31)",
+      "weight": "rgb(23, 38, 31)",
+      "chart": "rgb(23, 38, 31)",
+      "productColumns": 1,
+      "chartWidth": 278,
+      "chartScrollWidth": 320,
+      "tableRows": 2
+    },
+    {
+      "viewport": 320,
+      "scheme": "night-camp",
+      "overflow": false,
+      "text": "rgb(247, 246, 242)",
+      "weight": "rgb(247, 246, 242)",
+      "chart": "rgb(247, 246, 242)",
+      "productColumns": 1,
+      "chartWidth": 278,
+      "chartScrollWidth": 320,
+      "tableRows": 2
+    },
+    {
+      "viewport": 390,
+      "scheme": "trail-light",
+      "overflow": false,
+      "text": "rgb(23, 38, 31)",
+      "weight": "rgb(23, 38, 31)",
+      "chart": "rgb(23, 38, 31)",
+      "productColumns": 1,
+      "chartWidth": 348,
+      "chartScrollWidth": 348,
+      "tableRows": 2
+    },
+    {
+      "viewport": 390,
+      "scheme": "night-camp",
+      "overflow": false,
+      "text": "rgb(247, 246, 242)",
+      "weight": "rgb(247, 246, 242)",
+      "chart": "rgb(247, 246, 242)",
+      "productColumns": 1,
+      "chartWidth": 348,
+      "chartScrollWidth": 348,
+      "tableRows": 2
+    },
+    {
+      "viewport": 768,
+      "scheme": "trail-light",
+      "overflow": false,
+      "text": "rgb(23, 38, 31)",
+      "weight": "rgb(23, 38, 31)",
+      "chart": "rgb(23, 38, 31)",
+      "productColumns": 1,
+      "chartWidth": 726,
+      "chartScrollWidth": 726,
+      "tableRows": 2
+    },
+    {
+      "viewport": 768,
+      "scheme": "night-camp",
+      "overflow": false,
+      "text": "rgb(247, 246, 242)",
+      "weight": "rgb(247, 246, 242)",
+      "chart": "rgb(247, 246, 242)",
+      "productColumns": 1,
+      "chartWidth": 726,
+      "chartScrollWidth": 726,
+      "tableRows": 2
+    },
+    {
+      "viewport": 1366,
+      "scheme": "trail-light",
+      "overflow": false,
+      "text": "rgb(23, 38, 31)",
+      "weight": "rgb(23, 38, 31)",
+      "chart": "rgb(23, 38, 31)",
+      "productColumns": 2,
+      "chartWidth": 645,
+      "chartScrollWidth": 645,
+      "tableRows": 2
+    },
+    {
+      "viewport": 1366,
+      "scheme": "night-camp",
+      "overflow": false,
+      "text": "rgb(247, 246, 242)",
+      "weight": "rgb(247, 246, 242)",
+      "chart": "rgb(247, 246, 242)",
+      "productColumns": 2,
+      "chartWidth": 645,
+      "chartScrollWidth": 645,
+      "tableRows": 2
+    }
+  ],
+  "keyboardFocus": {
+    "style": "solid",
+    "width": "2px"
+  },
+  "keyboardHorizontalScroll": true,
+  "preexistingProductFlowUnchanged": true,
+  "templatesSavedSettingsCardsAndStatsUnchanged": true,
+  "nativeShopifyChecks": "Pending; no definitions or live values were created by this commit."
+}
