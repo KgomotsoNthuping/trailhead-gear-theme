@@ -8,5 +8,24 @@
  * ------------------------------------------------------------
  */
 {
-  "current": {}
+  "current": {
+    "color_schemes": {
+      "trail-light": {
+        "settings": {
+          "background": "#F6F5F0",
+          "text": "#17261F",
+          "button": "#1F4D3A",
+          "button_text": "#FFFFFF"
+        }
+      },
+      "night-camp": {
+        "settings": {
+          "background": "#10251E",
+          "text": "#F7F6F2",
+          "button": "#D4E9A5",
+          "button_text": "#10251E"
+        }
+      }
+    }
+  }
 }
