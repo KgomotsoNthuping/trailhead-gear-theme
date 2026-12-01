@@ -1,0 +1,11 @@
+{
+  "metafields": [
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_TREK_PACK_ID",
+      "namespace": "custom",
+      "key": "waterproof_rating",
+      "type": "single_line_text_field",
+      "value": "Absolutely waterproof"
+    }
+  ]
+}

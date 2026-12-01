@@ -1,0 +1,141 @@
+{
+  "passed": true,
+  "checkedAt": "2026-12-01",
+  "graphqlLibrary": "16.12.0",
+  "adminSchemaSource": "https://shopify.dev/admin-graphql-direct-proxy/2026-10",
+  "adminSchemaTypes": 3716,
+  "adminOperations": [
+    {
+      "name": "ListProductSpecs",
+      "type": "query"
+    },
+    {
+      "name": "ReadProductSpecs",
+      "type": "query"
+    },
+    {
+      "name": "ReadProductWeights",
+      "type": "query"
+    },
+    {
+      "name": "SetProductMetafields",
+      "type": "mutation"
+    },
+    {
+      "name": "CreateSizeChart",
+      "type": "mutation"
+    },
+    {
+      "name": "ListProductMetafields",
+      "type": "query"
+    },
+    {
+      "name": "DeleteProductMetafields",
+      "type": "mutation"
+    }
+  ],
+  "adminDocumentSchemaErrors": [],
+  "variableCases": [
+    {
+      "file": "graphql/variables/list-product-specs-page-01.json",
+      "operation": "ListProductSpecs",
+      "schemaValid": true,
+      "placeholders": false
+    },
+    {
+      "file": "graphql/variables/list-product-specs-page-02.json",
+      "operation": "ListProductSpecs",
+      "schemaValid": true,
+      "placeholders": true
+    },
+    {
+      "file": "graphql/variables/read-product-specs.json",
+      "operation": "ReadProductSpecs",
+      "schemaValid": true,
+      "placeholders": true
+    },
+    {
+      "file": "graphql/variables/read-product-weights.json",
+      "operation": "ReadProductWeights",
+      "schemaValid": true,
+      "placeholders": true
+    },
+    {
+      "file": "graphql/variables/set-waterproof-ratings.json",
+      "operation": "SetProductMetafields",
+      "schemaValid": true,
+      "placeholders": true
+    },
+    {
+      "file": "graphql/variables/create-packs-size-chart.json",
+      "operation": "CreateSizeChart",
+      "schemaValid": true,
+      "placeholders": false
+    },
+    {
+      "file": "graphql/variables/link-packs-size-chart.json",
+      "operation": "SetProductMetafields",
+      "schemaValid": true,
+      "placeholders": true
+    },
+    {
+      "file": "graphql/variables/set-trek-weight.json",
+      "operation": "SetProductMetafields",
+      "schemaValid": true,
+      "placeholders": true
+    },
+    {
+      "file": "graphql/variables/list-product-metafields.json",
+      "operation": "ListProductMetafields",
+      "schemaValid": true,
+      "placeholders": true
+    },
+    {
+      "file": "graphql/variables/delete-experimental-field.json",
+      "operation": "DeleteProductMetafields",
+      "schemaValid": true,
+      "placeholders": true
+    },
+    {
+      "file": "graphql/variables/experiments/invalid-waterproof-rating.json",
+      "operation": "SetProductMetafields",
+      "schemaValid": true,
+      "placeholders": true
+    },
+    {
+      "file": "graphql/variables/experiments/omitted-namespace.json",
+      "operation": "SetProductMetafields",
+      "schemaValid": true,
+      "placeholders": true
+    }
+  ],
+  "allMutationsSelectUserErrors": true,
+  "separateStorefrontVariableTemplate": "graphql/variables/storefront-mock-shop.json",
+  "storefrontMock": {
+    "endpoint": "https://mock.shop/api",
+    "operation": "MockStorefrontProducts",
+    "httpStatus": 200,
+    "observedAt": "2026-12-01",
+    "topLevelErrors": [],
+    "returnedProducts": 3,
+    "hasPageInfo": true,
+    "currencies": [
+      "CAD"
+    ],
+    "sampleCostMetadata": {
+      "requestedQueryCost": 12
+    },
+    "adminStoreCost": null,
+    "note": "Public mock data only; this does not validate the Trailhead store or an Admin write."
+  },
+  "chartListLengthsAndDecimalStringsChecked": true,
+  "threeExactRatingChoices": true,
+  "twoProductsShareOneChartReference": true,
+  "omittedNamespaceExperimentHasExplicitType": true,
+  "normalReadFieldsUseCustomNamespace": true,
+  "missingWeightSearchFilterNotAssumed": true,
+  "noGraphqlComments": true,
+  "preservedExistingFiles": 75,
+  "liveTrailheadStoreExecuted": false,
+  "limitation": "Schema and input coercion checks cannot validate real IDs, scopes, merchant definitions/choices, reference visibility, successful writes or native display bindings. Store costs and errors remain Pending."
+}

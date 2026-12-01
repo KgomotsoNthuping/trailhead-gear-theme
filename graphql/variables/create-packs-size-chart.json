@@ -1,0 +1,29 @@
+{
+  "metaobject": {
+    "type": "size_chart",
+    "handle": "packs",
+    "capabilities": {
+      "publishable": {
+        "status": "ACTIVE"
+      }
+    },
+    "fields": [
+      {
+        "key": "title",
+        "value": "Packs"
+      },
+      {
+        "key": "measurement_label",
+        "value": "Torso length (cm)"
+      },
+      {
+        "key": "sizes",
+        "value": "[\"S/M\", \"M/L\"]"
+      },
+      {
+        "key": "measurements_cm",
+        "value": "[\"43.0\", \"50.0\"]"
+      }
+    ]
+  }
+}

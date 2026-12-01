@@ -1,0 +1,180 @@
+query ListProductSpecs($first: Int! = 20, $after: String, $countLimit: Int = null) {
+  productsCount(limit: $countLimit) {
+    count
+    precision
+  }
+  products(first: $first, after: $after, sortKey: ID) {
+    nodes {
+      id
+      title
+      handle
+      weight: metafield(namespace: "custom", key: "weight") {
+        namespace
+        key
+        type
+        value
+      }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}
+
+query ReadProductSpecs($id: ID!) {
+  product(id: $id) {
+    id
+    title
+    handle
+    weight: metafield(namespace: "custom", key: "weight") {
+      id
+      namespace
+      key
+      type
+      value
+      compareDigest
+    }
+    waterproofRating: metafield(namespace: "custom", key: "waterproof_rating") {
+      id
+      namespace
+      key
+      type
+      value
+    }
+    materials: metafield(namespace: "custom", key: "materials") {
+      id
+      namespace
+      key
+      type
+      value
+    }
+    sizeChart: metafield(namespace: "custom", key: "size_chart") {
+      id
+      namespace
+      key
+      type
+      value
+      reference {
+        ... on Metaobject {
+          id
+          type
+          handle
+          capabilities {
+            publishable {
+              status
+            }
+          }
+          fields {
+            key
+            type
+            value
+          }
+        }
+      }
+    }
+  }
+}
+
+query ReadProductWeights($ids: [ID!]!) {
+  nodes(ids: $ids) {
+    __typename
+    ... on Product {
+      id
+      title
+      handle
+      weight: metafield(namespace: "custom", key: "weight") {
+        id
+        namespace
+        key
+        type
+        value
+        compareDigest
+      }
+    }
+  }
+}
+
+mutation SetProductMetafields($metafields: [MetafieldsSetInput!]!) {
+  metafieldsSet(metafields: $metafields) {
+    metafields {
+      id
+      namespace
+      key
+      type
+      value
+      compareDigest
+      owner {
+        ... on Product {
+          id
+          title
+          handle
+        }
+      }
+    }
+    userErrors {
+      field
+      message
+      code
+    }
+  }
+}
+
+mutation CreateSizeChart($metaobject: MetaobjectCreateInput!) {
+  metaobjectCreate(metaobject: $metaobject) {
+    metaobject {
+      id
+      type
+      handle
+      capabilities {
+        publishable {
+          status
+        }
+      }
+      fields {
+        key
+        type
+        value
+      }
+    }
+    userErrors {
+      field
+      message
+      code
+    }
+  }
+}
+
+query ListProductMetafields($id: ID!, $first: Int! = 50, $after: String) {
+  product(id: $id) {
+    id
+    title
+    metafields(first: $first, after: $after) {
+      nodes {
+        id
+        namespace
+        key
+        type
+        value
+      }
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+    }
+  }
+}
+
+mutation DeleteProductMetafields($metafields: [MetafieldIdentifierInput!]!) {
+  metafieldsDelete(metafields: $metafields) {
+    deletedMetafields {
+      ownerId
+      namespace
+      key
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "metafields": [
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_TREK_PACK_ID",
+      "namespace": "REPLACE_OBSERVED_APP_NAMESPACE",
+      "key": "weight"
+    }
+  ]
+}

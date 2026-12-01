@@ -1,0 +1,19 @@
+query MockStorefrontProducts($first: Int! = 3, $after: String) {
+  products(first: $first, after: $after) {
+    nodes {
+      id
+      title
+      handle
+      priceRange {
+        minVariantPrice {
+          amount
+          currencyCode
+        }
+      }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}

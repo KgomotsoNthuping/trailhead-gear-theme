@@ -1,0 +1,18 @@
+{
+  "metafields": [
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_TREK_PACK_ID",
+      "namespace": "custom",
+      "key": "size_chart",
+      "type": "metaobject_reference",
+      "value": "gid://shopify/Metaobject/REPLACE_PACKS_CHART_ID"
+    },
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_EXPEDITION_PACK_ID",
+      "namespace": "custom",
+      "key": "size_chart",
+      "type": "metaobject_reference",
+      "value": "gid://shopify/Metaobject/REPLACE_PACKS_CHART_ID"
+    }
+  ]
+}

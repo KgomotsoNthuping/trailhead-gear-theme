@@ -1,0 +1,12 @@
+{
+  "pages": [
+    {
+      "variables": "list-product-specs-page-01.json",
+      "response": "products-page-01.json"
+    },
+    {
+      "variables": "list-product-specs-page-02.json",
+      "response": "products-page-02.json"
+    }
+  ]
+}

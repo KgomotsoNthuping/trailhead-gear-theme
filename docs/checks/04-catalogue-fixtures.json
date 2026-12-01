@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "fixtureDescription": "Synthetic offline catalogue responses and fixture IDs; no network requests or live store writes.",
+  "pageSizes": [
+    20,
+    10
+  ],
+  "catalogueProducts": 30,
+  "manuallyPopulatedFixtureProducts": 6,
+  "initialMissingWeights": 24,
+  "completedMissingWeights": 0,
+  "firstPageFullSecondPageMissing": 10,
+  "rejectedCoverageCases": [
+    "missing final page",
+    "wrong next-page cursor",
+    "restarted second page",
+    "wrong page size",
+    "capped catalogue count",
+    "GraphQL errors with partial data",
+    "missing response data",
+    "estimated catalogue count",
+    "catalogue count changed between pages",
+    "missing catalogue product",
+    "duplicate product across pages",
+    "repeated end cursor",
+    "blank end cursor",
+    "missing pageInfo",
+    "invalid hasNextPage",
+    "extra page after final response",
+    "oversized response page",
+    "incomplete intermediate page",
+    "weight selection missing",
+    "product identity missing"
+  ],
+  "invalidWeightsReportedSeparately": [
+    "wrong metafield type",
+    "wrong namespace",
+    "malformed JSON",
+    "negative weight",
+    "zero weight",
+    "over maximum",
+    "abbreviated API unit",
+    "string amount"
+  ],
+  "acceptedBoundaryAndUnitCases": 4,
+  "emptyCatalogueSupported": true,
+  "cliSuccessAndFailureExitCodes": true,
+  "incompleteScanProducesNoSuccessOutput": true
+}

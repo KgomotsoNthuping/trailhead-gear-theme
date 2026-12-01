@@ -1,0 +1,10 @@
+{
+  "metafields": [
+    {
+      "ownerId": "gid://shopify/Product/REPLACE_TREK_PACK_ID",
+      "key": "weight",
+      "type": "weight",
+      "value": "{\"value\": 2.5, \"unit\": \"kilograms\"}"
+    }
+  ]
+}

@@ -1,6 +1,5 @@
 # operation notes
 
-
 Normal operations belong in `graphql/queries.graphql`; the mock query belongs in `graphql/storefront-mock-shop.graphql`. Each operation is named, uses variables and requests mutation user errors. Purpose, cost and actual-error notes live here to keep code comment-free; this differs from the brief's inline-comment requirement.
 
 Committed variable templates contain placeholders. Put actual store IDs, populated variables and raw responses in ignored `graphql/local/`, and redact any evidence before committing it. No access token belongs in the theme or repository.
