@@ -71,6 +71,16 @@
       "title": "Title",
       "subtitle": "Subtitle",
       "normal": "Normal text"
-    },
+    }
+  },
+  "trailhead": {
+    "color_schemes": {
+      "name": "Trailhead colour schemes",
+      "info": "Trail light is the light starter palette; Night camp is the dark starter palette. Changes apply to sections using that scheme. Recheck contrast after changing colours.",
+      "background": "Background",
+      "text": "Text",
+      "button": "Button background",
+      "button_text": "Button text"
+    }
   }
 }

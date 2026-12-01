@@ -19,7 +19,7 @@
         "id": "type_primary_font",
         "default": "work_sans_n4",
         "label": "t:general.primary"
-      },
+      }
     ]
   },
   {
@@ -77,6 +77,60 @@
         "unit": "px",
         "label": "t:labels.input_corner_radius",
         "default": 4
+      }
+    ]
+  },
+  {
+    "name": "t:trailhead.color_schemes.name",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "t:trailhead.color_schemes.info"
+      },
+      {
+        "type": "color_scheme_group",
+        "id": "color_schemes",
+        "definition": [
+          {
+            "type": "color",
+            "id": "background",
+            "label": "t:trailhead.color_schemes.background",
+            "default": "#F6F5F0"
+          },
+          {
+            "type": "color",
+            "id": "text",
+            "label": "t:trailhead.color_schemes.text",
+            "default": "#17261F"
+          },
+          {
+            "type": "color",
+            "id": "button",
+            "label": "t:trailhead.color_schemes.button",
+            "default": "#1F4D3A"
+          },
+          {
+            "type": "color",
+            "id": "button_text",
+            "label": "t:trailhead.color_schemes.button_text",
+            "default": "#FFFFFF"
+          }
+        ],
+        "role": {
+          "text": "text",
+          "background": {
+            "solid": "background",
+            "gradient": "background"
+          },
+          "links": "text",
+          "icons": "text",
+          "primary_button": "button",
+          "on_primary_button": "button_text",
+          "primary_button_border": "button",
+          "secondary_button": "background",
+          "on_secondary_button": "text",
+          "secondary_button_border": "text"
+        }
       }
     ]
   }

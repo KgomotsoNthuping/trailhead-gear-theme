@@ -296,10 +296,10 @@ a.pagination__link:hover {
 .trailhead-button {
   min-height: 2.75rem;
   padding: 0.75rem 1rem;
-  border: 1px solid var(--color-foreground);
+  border: 1px solid var(--color-button);
   border-radius: var(--style-border-radius-inputs, 4px);
-  background-color: var(--color-foreground);
-  color: var(--color-background);
+  background-color: var(--color-button);
+  color: var(--color-button-text);
   font: inherit;
   cursor: pointer;
 }
