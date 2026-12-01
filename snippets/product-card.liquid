@@ -42,6 +42,11 @@
   {% assign category_label = category_label | strip %}
   {% assign image_sizes = image_sizes | strip_newlines | strip %}
 
+  {% capture card_weight %}
+    {% render 'product-weight', product: product %}
+  {% endcapture %}
+  {% assign card_weight = card_weight | strip %}
+
   <article class="product-card{% unless card_variant.available %} product-card--sold-out{% endunless %}">
     <a class="product-card__link" href="{{ card_variant.url | escape }}">
       <div class="product-card__media">
@@ -85,6 +90,10 @@
 
           <span class="product-card__price">{{ card_variant.price | money }}</span>
         </div>
+
+        {% if card_weight != blank %}
+          <p class="product-card__weight">{{ 'trailhead.specs.weight' | t }}: {{ card_weight }}</p>
+        {% endif %}
 
         {% render 'product-badges', variant: card_variant %}
       </div>

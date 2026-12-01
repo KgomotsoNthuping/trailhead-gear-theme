@@ -123,6 +123,13 @@
   font-variant-numeric: tabular-nums;
 }
 
+.product-card__weight {
+  max-width: 100%;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
 .product-badges {
   display: flex;
   flex-wrap: wrap;
@@ -270,6 +277,21 @@ a.pagination__link:hover {
 .product-detail__description {
   line-height: 1.65;
   overflow-wrap: anywhere;
+}
+
+.product-detail__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.product-detail__stats:not(:has(> *)) {
+  display: none;
+}
+
+.product-detail__stats > .trail-stat {
+  flex: 1 1 10rem;
 }
 
 .product-detail__variant-form,

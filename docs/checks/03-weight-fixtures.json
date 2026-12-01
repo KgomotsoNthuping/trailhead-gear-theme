@@ -1,0 +1,204 @@
+{
+  "passed": true,
+  "fixtureDescription": "Local LiquidJS and Chromium fixtures. Typed metafields, metafield_tag formatting, content_for output, and dynamic text-source resolution are modelled. This is not a native Shopify editor or Admin API test.",
+  "catalogueCardsPreservedExceptWeight": [
+    "ridgeline-rain-jacket",
+    "summit-down-jacket",
+    "fynbos-fleece",
+    "karoo-windbreaker",
+    "drakensberg-insulated-vest",
+    "coastal-softshell",
+    "basecamp-dome-tent",
+    "ultralight-trail-tent",
+    "family-cabin-tent",
+    "bivvy-shelter",
+    "storm-tarp",
+    "amatola-hiking-boot",
+    "trail-runner",
+    "otter-approach-shoe",
+    "camp-slide",
+    "daypack-25-l",
+    "trek-pack-45-l",
+    "expedition-pack-65-l",
+    "hydration-pack-10-l",
+    "dry-bag-set",
+    "trail-headlamp",
+    "camp-stove",
+    "titanium-spork",
+    "trekking-poles",
+    "sleeping-mat",
+    "sleeping-bag-5-c",
+    "water-filter",
+    "gaiters",
+    "first-aid-kit",
+    "trail-map-drakensberg-north"
+  ],
+  "alternateSelectedVariantsPreserved": [
+    {
+      "handle": "fynbos-fleece",
+      "index": 0
+    },
+    {
+      "handle": "fynbos-fleece",
+      "index": 2
+    },
+    {
+      "handle": "summit-down-jacket",
+      "index": 0
+    },
+    {
+      "handle": "summit-down-jacket",
+      "index": 1
+    }
+  ],
+  "imageFallbackCases": 2,
+  "formattedCardWeights": [
+    "1.6 kg",
+    "420 g",
+    "3.2 kg",
+    "20 g"
+  ],
+  "emptyOrWrongTypeWeightCases": 3,
+  "shippingWeightIgnored": true,
+  "legacyStatRendersUnchanged": [
+    "1.6 kg",
+    "20 000 mm",
+    "420 g",
+    "Local gear",
+    "<script>alert(1)</script>"
+  ],
+  "explicitSmallUnitFalsePreserved": true,
+  "originalSettingIDsTypesDefaultsAndPresetPreserved": true,
+  "blankProductWeightPreset": true,
+  "connectedBlankDoesNotUseExampleDefault": true,
+  "editorOnlySelectableHint": true,
+  "productSectionAllowsStatThemeBlocks": true,
+  "productFlowUnchangedOutsideNewBlockSlot": true,
+  "sharedWeightUpdateFixture": [
+    {
+      "sourceValue": "1.6 kg",
+      "card": "1.6 kg",
+      "specs": "1.6 kg",
+      "stat": "1.6 kg",
+      "cardWeightWrappers": 1,
+      "statsWrappers": 1
+    },
+    {
+      "sourceValue": "1.7 kg",
+      "card": "1.7 kg",
+      "specs": "1.7 kg",
+      "stat": "1.7 kg",
+      "cardWeightWrappers": 1,
+      "statsWrappers": 1
+    },
+    {
+      "sourceValue": null,
+      "card": null,
+      "specs": null,
+      "stat": null,
+      "cardWeightWrappers": 0,
+      "statsWrappers": 0
+    }
+  ],
+  "fixtureBindingUnchanged": true,
+  "emptyBlockSlotOmitted": true,
+  "commentOnlySlotHidden": true,
+  "templatesSavedSettingsSpecsAndBadgesUnchanged": true,
+  "existingLocaleValuesPreserved": true,
+  "layouts": [
+    {
+      "viewport": 320,
+      "scheme": "trail-light",
+      "overflow": false,
+      "cardWeightColor": "rgb(23, 38, 31)",
+      "statColor": "rgb(23, 38, 31)",
+      "columns": 1,
+      "cardWeightCount": 30,
+      "statsCount": 2,
+      "weightAfterPriceBeforeBadges": true
+    },
+    {
+      "viewport": 320,
+      "scheme": "night-camp",
+      "overflow": false,
+      "cardWeightColor": "rgb(247, 246, 242)",
+      "statColor": "rgb(247, 246, 242)",
+      "columns": 1,
+      "cardWeightCount": 30,
+      "statsCount": 2,
+      "weightAfterPriceBeforeBadges": true
+    },
+    {
+      "viewport": 390,
+      "scheme": "trail-light",
+      "overflow": false,
+      "cardWeightColor": "rgb(23, 38, 31)",
+      "statColor": "rgb(23, 38, 31)",
+      "columns": 1,
+      "cardWeightCount": 30,
+      "statsCount": 2,
+      "weightAfterPriceBeforeBadges": true
+    },
+    {
+      "viewport": 390,
+      "scheme": "night-camp",
+      "overflow": false,
+      "cardWeightColor": "rgb(247, 246, 242)",
+      "statColor": "rgb(247, 246, 242)",
+      "columns": 1,
+      "cardWeightCount": 30,
+      "statsCount": 2,
+      "weightAfterPriceBeforeBadges": true
+    },
+    {
+      "viewport": 768,
+      "scheme": "trail-light",
+      "overflow": false,
+      "cardWeightColor": "rgb(23, 38, 31)",
+      "statColor": "rgb(23, 38, 31)",
+      "columns": 2,
+      "cardWeightCount": 30,
+      "statsCount": 2,
+      "weightAfterPriceBeforeBadges": true
+    },
+    {
+      "viewport": 768,
+      "scheme": "night-camp",
+      "overflow": false,
+      "cardWeightColor": "rgb(247, 246, 242)",
+      "statColor": "rgb(247, 246, 242)",
+      "columns": 2,
+      "cardWeightCount": 30,
+      "statsCount": 2,
+      "weightAfterPriceBeforeBadges": true
+    },
+    {
+      "viewport": 1366,
+      "scheme": "trail-light",
+      "overflow": false,
+      "cardWeightColor": "rgb(23, 38, 31)",
+      "statColor": "rgb(23, 38, 31)",
+      "columns": 3,
+      "cardWeightCount": 30,
+      "statsCount": 2,
+      "weightAfterPriceBeforeBadges": true
+    },
+    {
+      "viewport": 1366,
+      "scheme": "night-camp",
+      "overflow": false,
+      "cardWeightColor": "rgb(247, 246, 242)",
+      "statColor": "rgb(247, 246, 242)",
+      "columns": 3,
+      "cardWeightCount": 30,
+      "statsCount": 2,
+      "weightAfterPriceBeforeBadges": true
+    }
+  ],
+  "keyboardCardFocus": {
+    "cardLink": true,
+    "outline": "solid",
+    "width": "3px"
+  },
+  "nativeShopifyEvidence": "Pending: save the weight dynamic source in the real product template and capture one product weight change updating the card, specs and Stat without code/editor changes."
+}

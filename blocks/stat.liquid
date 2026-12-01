@@ -24,7 +24,13 @@
       </p>
       <p class="trail-stat__label">{{ stat_label | escape }}</p>
     {% else %}
-      <p class="trailhead-editor-note">{{ 'trailhead.editor.stat_empty' | t }}</p>
+      <p class="trailhead-editor-note">
+        {% if stat_label != blank and stat_value == blank %}
+          {{ 'trailhead.editor.stat_value_empty' | t }}
+        {% else %}
+          {{ 'trailhead.editor.stat_empty' | t }}
+        {% endif %}
+      </p>
     {% endif %}
   </div>
 {% endif %}
@@ -38,7 +44,7 @@
       "type": "text",
       "id": "value",
       "label": "t:trailhead.blocks.stat.value",
-      "info": "t:trailhead.blocks.stat.info",
+      "info": "t:trailhead.blocks.stat.value_info",
       "default": "1.6 kg"
     },
     {
@@ -61,6 +67,14 @@
       "settings": {
         "value": "1.6 kg",
         "label": "Pack weight",
+        "small_unit": true
+      }
+    },
+    {
+      "name": "t:trailhead.blocks.stat.weight_preset",
+      "settings": {
+        "value": "",
+        "label": "t:trailhead.blocks.stat.weight_label",
         "small_unit": true
       }
     }

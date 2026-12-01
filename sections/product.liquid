@@ -63,6 +63,14 @@
 
     {% render 'product-specs', product: product %}
 
+    {% capture product_stats %}
+      {% content_for 'blocks' %}
+    {% endcapture %}
+    {% assign product_stats = product_stats | strip %}
+    {% if product_stats != blank %}
+      <div class="product-detail__stats">{{ product_stats }}</div>
+    {% endif %}
+
     <form method="get" action="{{ product.url | escape }}" class="product-detail__variant-form">
       <label for="Variant-{{ section.id }}">{{ 'trailhead.products.variant' | t }}</label>
       <select id="Variant-{{ section.id }}" name="variant">
@@ -141,6 +149,11 @@
 {
   "name": "t:general.product",
   "settings": [],
+  "blocks": [
+    {
+      "type": "stat"
+    }
+  ],
   "disabled_on": {
     "groups": ["header", "footer"]
   }
