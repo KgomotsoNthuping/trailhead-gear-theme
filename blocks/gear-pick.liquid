@@ -1,0 +1,41 @@
+{% doc %}
+  Renders the existing product-card for the product selected in the editor.
+  Pricing and stock badges remain in the shared product-card and badge snippets.
+  An unset product is hidden from shoppers and selectable in the editor.
+
+  @example
+  {% content_for 'block', type: 'gear-pick', id: 'gear-pick' %}
+{% enddoc %}
+
+{% if block.settings.product != blank or request.design_mode %}
+  <div class="gear-pick" {{ block.shopify_attributes }}>
+    {% if block.settings.product != blank %}
+      {% render 'product-card', product: block.settings.product, loading: 'lazy' %}
+    {% else %}
+      <p class="trailhead-editor-note">{{ 'trailhead.editor.gear_empty' | t }}</p>
+    {% endif %}
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:trailhead.blocks.gear.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:trailhead.blocks.gear.product",
+      "info": "t:trailhead.blocks.gear.info"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:trailhead.blocks.gear.name",
+      "settings": {
+        "product": "trek-pack-45-l"
+      }
+    }
+  ]
+}
+{% endschema %}

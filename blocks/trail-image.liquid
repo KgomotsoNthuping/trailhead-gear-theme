@@ -1,0 +1,86 @@
+{% doc %}
+  Renders a responsive selected image using its saved alt text.
+  An unset picker is hidden from shoppers and shows a selectable editor hint.
+
+  @example
+  {% content_for 'block', type: 'trail-image', id: 'trail-image' %}
+{% enddoc %}
+
+{% if block.settings.image != blank or request.design_mode %}
+  <div
+    class="trail-image trail-image--{{ block.settings.image_ratio }}{% if block.settings.image == blank %} trail-image--empty{% endif %}"
+    {{ block.shopify_attributes }}
+  >
+    {% if block.settings.image != blank %}
+      {% liquid
+        assign image_alt = block.settings.image.alt | default: ''
+        assign side_margins = settings.min_page_margin | default: 20 | times: 2
+        assign page_width = settings.max_page_width | default: '90rem'
+      %}
+      {% capture image_sizes %}
+        (max-width: 749px) calc(100vw - {{ side_margins }}px),
+        calc(min(100vw, {{ page_width }}) - {{ side_margins }}px)
+      {% endcapture %}
+      {% assign image_sizes = image_sizes | strip_newlines | strip %}
+      {{
+        block.settings.image
+        | image_url: width: 1800
+        | image_tag:
+          class: 'trail-image__image',
+          widths: '300, 450, 600, 900, 1200, 1500, 1800',
+          sizes: image_sizes,
+          loading: 'lazy',
+          alt: image_alt
+      }}
+    {% else %}
+      <div class="trail-image__empty">
+        {{ 'image' | placeholder_svg_tag: 'trail-image__placeholder' }}
+        <p class="trailhead-editor-note">{{ 'trailhead.editor.image_empty' | t }}</p>
+      </div>
+    {% endif %}
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:trailhead.blocks.image.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:trailhead.blocks.image.image",
+      "info": "t:trailhead.blocks.image.info"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "t:trailhead.blocks.image.ratio",
+      "info": "t:trailhead.blocks.image.ratio_info",
+      "default": "landscape",
+      "options": [
+        {
+          "value": "landscape",
+          "label": "t:trailhead.blocks.image.landscape"
+        },
+        {
+          "value": "square",
+          "label": "t:trailhead.blocks.image.square"
+        },
+        {
+          "value": "portrait",
+          "label": "t:trailhead.blocks.image.portrait"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:trailhead.blocks.image.name",
+      "settings": {
+        "image_ratio": "landscape"
+      }
+    }
+  ]
+}
+{% endschema %}

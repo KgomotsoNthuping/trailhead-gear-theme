@@ -1,0 +1,87 @@
+{% doc %}
+  Renders a labelled link with solid or outline styling from its colour scheme.
+  Missing labels or links show a selectable hint only in the theme editor.
+
+  @example
+  {% content_for 'block', type: 'trail-button', id: 'trail-button' %}
+{% enddoc %}
+
+{% liquid
+  assign button_label = block.settings.label | strip
+  assign button_link = block.settings.link
+  assign button_has_content = false
+  if button_label != blank and button_link != blank
+    assign button_has_content = true
+  endif
+%}
+
+{% if button_has_content or request.design_mode %}
+  <div class="trail-button" {{ block.shopify_attributes }}>
+    {% if button_has_content %}
+      <a
+        class="trailhead-button trail-button__link trail-button__link--{{ block.settings.style }}"
+        href="{{ button_link | escape }}"
+      >
+        {{ button_label | escape }}
+      </a>
+    {% else %}
+      <p class="trailhead-editor-note">
+        {% if button_label == blank and button_link == blank %}
+          {{ 'trailhead.editor.button_empty' | t }}
+        {% elsif button_label == blank %}
+          {{ 'trailhead.editor.button_label_empty' | t }}
+        {% else %}
+          {{ 'trailhead.editor.button_link_empty' | t }}
+        {% endif %}
+      </p>
+    {% endif %}
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:trailhead.blocks.button.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:trailhead.blocks.button.label",
+      "default": "Explore gear"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:trailhead.blocks.button.link",
+      "info": "t:trailhead.blocks.button.info",
+      "default": "/collections/all"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:trailhead.blocks.button.style",
+      "default": "solid",
+      "options": [
+        {
+          "value": "solid",
+          "label": "t:trailhead.blocks.button.solid"
+        },
+        {
+          "value": "outline",
+          "label": "t:trailhead.blocks.button.outline"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:trailhead.blocks.button.name",
+      "settings": {
+        "label": "Explore gear",
+        "link": "/collections/all",
+        "style": "solid"
+      }
+    }
+  ]
+}
+{% endschema %}

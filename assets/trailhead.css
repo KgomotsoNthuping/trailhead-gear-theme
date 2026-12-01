@@ -364,3 +364,159 @@ a.pagination__link:hover {
 .stock-audit__table .stock-audit__empty {
   text-align: center;
 }
+
+.text {
+  min-width: 0;
+  width: 100%;
+  color: inherit;
+  text-align: var(--text-align);
+  overflow-wrap: anywhere;
+}
+
+.text--title {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.text--subtitle {
+  font-size: 1.5rem;
+}
+
+.text--normal {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.group {
+  display: flex;
+  gap: var(--gap, 20px);
+  min-width: 0;
+  width: 100%;
+  color: inherit;
+}
+
+.group > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.group--horizontal {
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--padding, 0px);
+}
+
+.group--horizontal > * {
+  flex: 1 1 12rem;
+}
+
+.group--vertical {
+  flex-direction: column;
+  align-items: var(--alignment, flex-start);
+  padding: var(--padding, 0px) 0;
+}
+
+.trailhead-editor-note {
+  width: 100%;
+  padding: 1rem;
+  border: 1px dashed currentColor;
+  border-radius: 0.5rem;
+  color: inherit;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: start;
+}
+
+.trail-image {
+  width: 100%;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 1rem;
+}
+
+.trail-image--square {
+  aspect-ratio: 1;
+}
+
+.trail-image--portrait {
+  aspect-ratio: 3 / 4;
+}
+
+.trail-image--empty {
+  min-height: 12rem;
+  aspect-ratio: auto;
+}
+
+.trail-image__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.trail-image__empty {
+  display: grid;
+  place-content: center;
+  gap: 1rem;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  background-color: color-mix(in srgb, var(--color-foreground) 5%, var(--color-background));
+}
+
+.trail-image__placeholder {
+  width: min(100%, 12rem);
+  max-height: 12rem;
+  margin-inline: auto;
+  fill: currentColor;
+}
+
+.trail-button {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.trail-button__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 2.75rem;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.trail-button__link--outline {
+  border-color: var(--color-foreground);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+.trail-stat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  min-width: 0;
+  max-width: 100%;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+.trail-stat__value {
+  font-size: clamp(1.75rem, 2.5vw, 2.5rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.trail-stat__label {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.gear-pick {
+  min-width: 0;
+  width: 100%;
+}

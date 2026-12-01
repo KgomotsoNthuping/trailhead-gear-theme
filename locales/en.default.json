@@ -101,6 +101,16 @@
       "not_tracked": "Not tracked",
       "none": "None",
       "empty": "No products to audit."
+    },
+    "editor": {
+      "text_empty": "Add text to show this block.",
+      "group_empty": "Add content inside this group.",
+      "image_empty": "Choose an image to show this block.",
+      "button_empty": "Add a button label and choose a link.",
+      "button_label_empty": "Add a button label.",
+      "button_link_empty": "Choose a button link.",
+      "stat_empty": "Add both a value and a label to show this stat.",
+      "gear_empty": "Choose a product to show this gear pick."
     }
   },
   "search": {

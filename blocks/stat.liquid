@@ -1,0 +1,58 @@
+{% doc %}
+  Renders a value and its label using the inherited section colours.
+  Both fields are required; incomplete stats show an editor-only hint.
+
+  @example
+  {% content_for 'block', type: 'stat', id: 'stat' %}
+{% enddoc %}
+
+{% liquid
+  assign stat_value = block.settings.value | strip
+  assign stat_label = block.settings.label | strip
+  assign stat_has_content = false
+  if stat_value != blank and stat_label != blank
+    assign stat_has_content = true
+  endif
+%}
+
+{% if stat_has_content or request.design_mode %}
+  <div class="trail-stat" {{ block.shopify_attributes }}>
+    {% if stat_has_content %}
+      <p class="trail-stat__value">{{ stat_value | escape }}</p>
+      <p class="trail-stat__label">{{ stat_label | escape }}</p>
+    {% else %}
+      <p class="trailhead-editor-note">{{ 'trailhead.editor.stat_empty' | t }}</p>
+    {% endif %}
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:trailhead.blocks.stat.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "value",
+      "label": "t:trailhead.blocks.stat.value",
+      "info": "t:trailhead.blocks.stat.info",
+      "default": "1.6 kg"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:trailhead.blocks.stat.label",
+      "default": "Pack weight"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:trailhead.blocks.stat.name",
+      "settings": {
+        "value": "1.6 kg",
+        "label": "Pack weight"
+      }
+    }
+  ]
+}
+{% endschema %}

@@ -1,30 +1,26 @@
 {% doc %}
-  Renders a text block.
+  Renders escaped text with the existing style and alignment settings.
+  Empty text is hidden from shoppers and selectable in the theme editor.
 
   @example
   {% content_for 'block', type: 'text', id: 'text' %}
 {% enddoc %}
 
-<div
-  class="text {{ block.settings.text_style }}"
-  style="--text-align: {{ block.settings.alignment }}"
-  {{ block.shopify_attributes }}
->
-  {{ block.settings.text }}
-</div>
+{% assign text_content = block.settings.text | strip %}
 
-{% stylesheet %}
-  .text {
-    text-align: var(--text-align);
-  }
-  .text--title {
-    font-size: 2rem;
-    font-weight: 700;
-  }
-  .text--subtitle {
-    font-size: 1.5rem;
-  }
-{% endstylesheet %}
+{% if text_content != blank or request.design_mode %}
+  <div
+    class="text {{ block.settings.text_style }}"
+    style="--text-align: {{ block.settings.alignment }}"
+    {{ block.shopify_attributes }}
+  >
+    {% if text_content != blank %}
+      <p>{{ text_content | escape }}</p>
+    {% else %}
+      <p class="trailhead-editor-note">{{ 'trailhead.editor.text_empty' | t }}</p>
+    {% endif %}
+  </div>
+{% endif %}
 
 {% schema %}
 {
@@ -34,16 +30,26 @@
       "type": "text",
       "id": "text",
       "label": "t:labels.text",
-      "default": "Text"
+      "default": "Text",
+      "info": "t:trailhead.blocks.text.info"
     },
     {
       "type": "select",
       "id": "text_style",
       "label": "t:labels.text_style",
       "options": [
-        { "value": "text--title", "label": "t:options.text_style.title" },
-        { "value": "text--subtitle", "label": "t:options.text_style.subtitle" },
-        { "value": "text--normal", "label": "t:options.text_style.normal" }
+        {
+          "value": "text--title",
+          "label": "t:options.text_style.title"
+        },
+        {
+          "value": "text--subtitle",
+          "label": "t:options.text_style.subtitle"
+        },
+        {
+          "value": "text--normal",
+          "label": "t:options.text_style.normal"
+        }
       ],
       "default": "text--title"
     },
@@ -54,6 +60,11 @@
       "default": "left"
     }
   ],
-  "presets": [{ "name": "t:general.text" }]
+  "presets": [
+    {
+      "name": "t:general.text"
+    }
+  ],
+  "tag": null
 }
 {% endschema %}

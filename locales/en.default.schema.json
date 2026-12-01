@@ -81,6 +81,45 @@
       "text": "Text",
       "button": "Button background",
       "button_text": "Button text"
+    },
+    "blocks": {
+      "text": {
+        "info": "Plain text. Clear this field to hide the block from shoppers."
+      },
+      "group": {
+        "info": "Add text, images, buttons, stats, gear picks or another group. Use a Row for side-by-side items; it wraps on smaller screens.",
+        "gap": "Space between blocks"
+      },
+      "image": {
+        "name": "Trail image",
+        "image": "Image",
+        "info": "Choose your own photograph. Add descriptive alt text in the image details.",
+        "ratio": "Image shape",
+        "ratio_info": "The image fills this shape and may be cropped.",
+        "landscape": "Landscape (4:3)",
+        "square": "Square (1:1)",
+        "portrait": "Portrait (3:4)"
+      },
+      "button": {
+        "name": "Trail button",
+        "label": "Button label",
+        "link": "Button link",
+        "info": "Choose a destination. A label and link are both required to show the button.",
+        "style": "Button style",
+        "solid": "Solid",
+        "outline": "Outline"
+      },
+      "stat": {
+        "name": "Stat",
+        "value": "Value",
+        "info": "Include the unit, for example 1.6 kg or 20 000 mm. A value and label are both required.",
+        "label": "Label"
+      },
+      "gear": {
+        "name": "Gear pick",
+        "product": "Product",
+        "info": "Choose a product to show its current card, price and stock badges."
+      }
     }
   }
 }
